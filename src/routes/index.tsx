@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Cherif's GameVerse — Boutique gaming en ligne" },
       {
         property: "og:description",
-        content: "Consoles, manettes, casques, claviers, souris et jeux vidéo au meilleur prix.",
+        content: "Consoles, manettes, casques, claviers, souris et jeux vidéo : tout l'univers gaming chez Cherif's GameVerse.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

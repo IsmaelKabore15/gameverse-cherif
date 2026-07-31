@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Cherif's GameVerse — Boutique gaming en ligne" },
+      { name: "description", content: "Consoles, manettes, casques, claviers, souris et jeux vidéo : tout l'univers gaming chez Cherif's GameVerse." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Cherif's GameVerse — Boutique gaming en ligne" },
+      { property: "og:description", content: "Consoles, manettes, casques, claviers, souris et jeux vidéo : tout l'univers gaming chez Cherif's GameVerse." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Cherif's GameVerse — Boutique gaming en ligne" },
+      { name: "twitter:description", content: "Consoles, manettes, casques, claviers, souris et jeux vidéo : tout l'univers gaming chez Cherif's GameVerse." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/0dde9096-a6e5-4f77-8782-06af7dad839b" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/0dde9096-a6e5-4f77-8782-06af7dad839b" },
     ],
     links: [
       {

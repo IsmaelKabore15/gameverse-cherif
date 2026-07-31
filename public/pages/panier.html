@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon panier — Cherif's GameVerse</title>
+    <meta name="description" content="Consultez et modifiez votre panier avant de finaliser votre commande gaming." />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- ============ EN-TÊTE ============ -->
+    <header class="header">
+      <div class="container nav">
+        <a class="logo" href="../index.html">Cherif's <span>GameVerse</span></a>
+
+        <form class="search-bar" role="search">
+          <span>🔍</span>
+          <input type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit" />
+        </form>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="produits.html">Produits</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <a class="cart-btn" href="panier.html">🛒 Panier <span class="cart-count">0</span></a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="container page-head">
+        <h1>Mon panier</h1>
+        <p>Vos articles sont conservés même si vous fermez le navigateur.</p>
+      </section>
+
+      <section class="section container" style="padding-top: 28px">
+        <div class="cart-layout">
+          <!-- Liste des articles, générée en JavaScript -->
+          <div id="liste-panier"></div>
+
+          <!-- Récapitulatif de commande -->
+          <aside class="summary">
+            <h2 style="font-size: 1.1rem; margin-bottom: 16px">Récapitulatif</h2>
+            <div class="summary-row"><span>Sous-total</span><span id="sous-total">0,00 €</span></div>
+            <div class="summary-row"><span>Livraison</span><span id="livraison">Gratuite</span></div>
+            <div class="summary-total"><span>Total</span><span id="total">0,00 €</span></div>
+            <button class="btn btn-primary btn-block" id="commander">Passer la commande</button>
+            <button class="btn btn-ghost btn-block" id="vider-panier" style="margin-top: 10px">Vider le panier</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">© 2026 Cherif's GameVerse — Tous droits réservés.</div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

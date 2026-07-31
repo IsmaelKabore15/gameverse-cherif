@@ -1,24 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Cherif's GameVerse — Boutique gaming en ligne" },
+      {
+        name: "description",
+        content:
+          "Consoles, manettes, casques, claviers, souris et jeux vidéo : tout l'univers gaming chez Cherif's GameVerse.",
+      },
+      { property: "og:title", content: "Cherif's GameVerse — Boutique gaming en ligne" },
+      {
+        property: "og:description",
+        content: "Consoles, manettes, casques, claviers, souris et jeux vidéo au meilleur prix.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+// Le site est écrit en HTML/CSS/JS pur dans le dossier public/.
+// Cette route redirige simplement "/" vers public/index.html.
 function Index() {
+  useEffect(() => {
+    window.location.replace("/index.html");
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="flex min-h-dvh items-center justify-center bg-background">
+      <p className="text-sm text-muted-foreground">Chargement de Cherif&apos;s GameVerse…</p>
     </div>
   );
 }

@@ -1,0 +1,385 @@
+/* =========================================================
+   Cherif's GameVerse — Script principal (JavaScript pur)
+   Gère : catalogue, recherche, filtres, panier (localStorage),
+          menu mobile, formulaire de contact.
+   ========================================================= */
+
+/* ---------- 1. Catalogue de produits ----------
+   Chaque produit possède : id, nom, catégorie, prix, icône et étiquette. */
+const PRODUITS = [
+  { id: 1, nom: "Console NextGen X Pro", categorie: "Consoles", prix: 549.99, icone: "🎮", tag: "Nouveau" },
+  { id: 2, nom: "Console Portable Vortex", categorie: "Consoles", prix: 349.0, icone: "📱", tag: "" },
+  { id: 3, nom: "Console Retro Arcade 8Bit", categorie: "Consoles", prix: 129.5, icone: "🕹️", tag: "" },
+  { id: 4, nom: "Manette Elite Wireless", categorie: "Manettes", prix: 89.99, icone: "🎮", tag: "Top" },
+  { id: 5, nom: "Manette Pro Hall Effect", categorie: "Manettes", prix: 64.9, icone: "🎯", tag: "" },
+  { id: 6, nom: "Manette Arcade Fight Stick", categorie: "Manettes", prix: 119.0, icone: "🕹️", tag: "" },
+  { id: 7, nom: "Casque Surround 7.1 Blue", categorie: "Casques", prix: 99.99, icone: "🎧", tag: "Promo" },
+  { id: 8, nom: "Casque Sans Fil StudioX", categorie: "Casques", prix: 149.0, icone: "🎧", tag: "" },
+  { id: 9, nom: "Casque Léger AirPlay", categorie: "Casques", prix: 59.0, icone: "🎧", tag: "" },
+  { id: 10, nom: "Clavier Mécanique RGB TKL", categorie: "Claviers", prix: 109.9, icone: "⌨️", tag: "Top" },
+  { id: 11, nom: "Clavier Optique 60% Blue", categorie: "Claviers", prix: 89.0, icone: "⌨️", tag: "" },
+  { id: 12, nom: "Clavier Sans Fil Silent", categorie: "Claviers", prix: 74.5, icone: "⌨️", tag: "" },
+  { id: 13, nom: "Souris Ultra Light 45g", categorie: "Souris", prix: 69.99, icone: "🖱️", tag: "Nouveau" },
+  { id: 14, nom: "Souris MMO 12 Boutons", categorie: "Souris", prix: 79.0, icone: "🖱️", tag: "" },
+  { id: 15, nom: "Souris Esport 8K Hz", categorie: "Souris", prix: 129.0, icone: "🖱️", tag: "" },
+  { id: 16, nom: "Galaxy Racer 2026", categorie: "Jeux vidéo", prix: 69.99, icone: "💿", tag: "Précommande" },
+  { id: 17, nom: "Shadow Legion IV", categorie: "Jeux vidéo", prix: 59.99, icone: "💿", tag: "" },
+  { id: 18, nom: "Football Stars 26", categorie: "Jeux vidéo", prix: 54.99, icone: "💿", tag: "" },
+  { id: 19, nom: "Neon Drift Ultimate", categorie: "Jeux vidéo", prix: 39.99, icone: "💿", tag: "Promo" },
+  { id: 20, nom: "Space Farm Odyssey", categorie: "Jeux vidéo", prix: 29.99, icone: "💿", tag: "" },
+];
+
+/* Liste des catégories avec leur icône (utilisée sur l'accueil et les filtres) */
+const CATEGORIES = [
+  { nom: "Consoles", icone: "🎮" },
+  { nom: "Manettes", icone: "🎯" },
+  { nom: "Casques", icone: "🎧" },
+  { nom: "Claviers", icone: "⌨️" },
+  { nom: "Souris", icone: "🖱️" },
+  { nom: "Jeux vidéo", icone: "💿" },
+];
+
+/* Clé de sauvegarde du panier dans le navigateur */
+const CLE_PANIER = "gameverse_panier";
+
+/* ---------- 2. Utilitaires ---------- */
+
+/** Formate un prix en euros. */
+function prix(valeur) {
+  return valeur.toFixed(2).replace(".", ",") + " €";
+}
+
+/** Lit le panier depuis localStorage. Retourne un tableau [{id, qte}]. */
+function lirePanier() {
+  try {
+    return JSON.parse(localStorage.getItem(CLE_PANIER)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+/** Enregistre le panier et met à jour l'affichage du compteur. */
+function ecrirePanier(panier) {
+  localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+  majCompteur();
+}
+
+/** Retourne un produit à partir de son identifiant. */
+function trouverProduit(id) {
+  return PRODUITS.find((p) => p.id === id);
+}
+
+/** Affiche une petite notification en bas de l'écran. */
+function notifier(message) {
+  let toast = document.querySelector(".toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(notifier._timer);
+  notifier._timer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+/* ---------- 3. Panier ---------- */
+
+/** Ajoute un produit au panier (ou augmente sa quantité). */
+function ajouterAuPanier(id) {
+  const panier = lirePanier();
+  const ligne = panier.find((l) => l.id === id);
+  if (ligne) {
+    ligne.qte += 1;
+  } else {
+    panier.push({ id: id, qte: 1 });
+  }
+  ecrirePanier(panier);
+  notifier(trouverProduit(id).nom + " ajouté au panier ✔");
+}
+
+/** Change la quantité d'une ligne (delta = +1 ou -1). */
+function changerQuantite(id, delta) {
+  let panier = lirePanier();
+  const ligne = panier.find((l) => l.id === id);
+  if (!ligne) return;
+  ligne.qte += delta;
+  if (ligne.qte < 1) panier = panier.filter((l) => l.id !== id);
+  ecrirePanier(panier);
+  afficherPanier();
+}
+
+/** Supprime complètement une ligne du panier. */
+function supprimerDuPanier(id) {
+  ecrirePanier(lirePanier().filter((l) => l.id !== id));
+  afficherPanier();
+  notifier("Article retiré du panier");
+}
+
+/** Vide le panier. */
+function viderPanier() {
+  ecrirePanier([]);
+  afficherPanier();
+  notifier("Panier vidé");
+}
+
+/** Calcule le total du panier. */
+function totalPanier() {
+  return lirePanier().reduce((somme, l) => {
+    const p = trouverProduit(l.id);
+    return p ? somme + p.prix * l.qte : somme;
+  }, 0);
+}
+
+/** Met à jour tous les compteurs d'articles visibles dans la page. */
+function majCompteur() {
+  const total = lirePanier().reduce((s, l) => s + l.qte, 0);
+  document.querySelectorAll(".cart-count").forEach((el) => (el.textContent = total));
+}
+
+/* ---------- 4. Affichage des produits ---------- */
+
+/** Construit le HTML d'une carte produit. */
+function carteProduit(p) {
+  return `
+    <article class="product-card">
+      <div class="product-thumb">
+        ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
+        <span>${p.icone}</span>
+      </div>
+      <div class="product-body">
+        <span class="product-cat">${p.categorie}</span>
+        <h3 class="product-name">${p.nom}</h3>
+        <div class="product-foot">
+          <span class="product-price">${prix(p.prix)}</span>
+          <button class="add-btn" data-add="${p.id}">Ajouter</button>
+        </div>
+      </div>
+    </article>`;
+}
+
+/**
+ * Affiche une liste de produits dans un conteneur donné.
+ * @param {string} selecteur - sélecteur CSS du conteneur
+ * @param {Array} liste - produits à afficher
+ */
+function afficherProduits(selecteur, liste) {
+  const zone = document.querySelector(selecteur);
+  if (!zone) return;
+  zone.innerHTML = liste.length
+    ? liste.map(carteProduit).join("")
+    : `<p class="empty">Aucun produit ne correspond à votre recherche.</p>`;
+}
+
+/** Filtre les produits selon la catégorie et le texte recherché. */
+function filtrer(categorie, recherche) {
+  const texte = (recherche || "").trim().toLowerCase();
+  return PRODUITS.filter((p) => {
+    const okCat = !categorie || categorie === "Tous" || p.categorie === categorie;
+    const okTexte = !texte || p.nom.toLowerCase().includes(texte) || p.categorie.toLowerCase().includes(texte);
+    return okCat && okTexte;
+  });
+}
+
+/* ---------- 5. Page Produits ---------- */
+function initPageProduits() {
+  const grille = document.querySelector("#grille-produits");
+  if (!grille) return;
+
+  // État courant des filtres
+  let categorieActive = new URLSearchParams(location.search).get("categorie") || "Tous";
+  let rechercheActive = "";
+
+  // Génération des puces de filtre
+  const zoneFiltres = document.querySelector("#filtres");
+  zoneFiltres.innerHTML = ["Tous", ...CATEGORIES.map((c) => c.nom)]
+    .map((nom) => `<button class="chip${nom === categorieActive ? " active" : ""}" data-cat="${nom}">${nom}</button>`)
+    .join("");
+
+  // Rendu initial
+  const rendre = () => afficherProduits("#grille-produits", filtrer(categorieActive, rechercheActive));
+  rendre();
+
+  // Clic sur une puce de catégorie
+  zoneFiltres.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    categorieActive = btn.dataset.cat;
+    zoneFiltres.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+    rendre();
+  });
+
+  // Recherche locale à la page produits
+  const champ = document.querySelector("#recherche-produits");
+  if (champ) {
+    champ.addEventListener("input", () => {
+      rechercheActive = champ.value;
+      rendre();
+    });
+  }
+}
+
+/* ---------- 6. Page d'accueil ---------- */
+function initAccueil() {
+  const zoneCat = document.querySelector("#grille-categories");
+  if (zoneCat) {
+    zoneCat.innerHTML = CATEGORIES.map(
+      (c) => `
+      <a class="category-card" href="pages/produits.html?categorie=${encodeURIComponent(c.nom)}">
+        <span class="icon">${c.icone}</span>
+        <strong>${c.nom}</strong>
+      </a>`,
+    ).join("");
+  }
+
+  // Sélection de produits mis en avant sur l'accueil
+  afficherProduits("#grille-populaires", PRODUITS.filter((p) => p.tag).slice(0, 8));
+}
+
+/* ---------- 7. Page Panier ---------- */
+function afficherPanier() {
+  const zone = document.querySelector("#liste-panier");
+  if (!zone) return;
+
+  const panier = lirePanier();
+
+  if (!panier.length) {
+    zone.innerHTML = `<p class="empty">Votre panier est vide.<br><br>
+      <a class="btn btn-primary" href="produits.html">Voir les produits</a></p>`;
+  } else {
+    zone.innerHTML = panier
+      .map((l) => {
+        const p = trouverProduit(l.id);
+        if (!p) return "";
+        return `
+        <div class="cart-item">
+          <div class="cart-thumb">${p.icone}</div>
+          <div>
+            <span class="product-cat">${p.categorie}</span>
+            <h3 class="product-name">${p.nom}</h3>
+            <span class="product-price">${prix(p.prix * l.qte)}</span>
+          </div>
+          <div class="cart-actions">
+            <span class="qty">
+              <button data-minus="${p.id}" aria-label="Diminuer la quantité">−</button>
+              <span>${l.qte}</span>
+              <button data-plus="${p.id}" aria-label="Augmenter la quantité">+</button>
+            </span>
+            <button class="remove" data-remove="${p.id}">Retirer</button>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  // Mise à jour du récapitulatif
+  const sousTotal = totalPanier();
+  const livraison = sousTotal > 0 && sousTotal < 100 ? 4.99 : 0;
+  const set = (sel, val) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = val;
+  };
+  set("#sous-total", prix(sousTotal));
+  set("#livraison", livraison === 0 ? "Gratuite" : prix(livraison));
+  set("#total", prix(sousTotal + livraison));
+}
+
+function initPagePanier() {
+  if (!document.querySelector("#liste-panier")) return;
+  afficherPanier();
+
+  // Boutons du récapitulatif
+  const btnVider = document.querySelector("#vider-panier");
+  if (btnVider) btnVider.addEventListener("click", viderPanier);
+
+  const btnCommander = document.querySelector("#commander");
+  if (btnCommander) {
+    btnCommander.addEventListener("click", () => {
+      if (!lirePanier().length) return notifier("Votre panier est vide");
+      notifier("Commande simulée : merci pour votre achat ! 🎉");
+      viderPanier();
+    });
+  }
+}
+
+/* ---------- 8. Page Contact ---------- */
+function initContact() {
+  const form = document.querySelector("#form-contact");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nom = form.nom.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    const zoneMsg = document.querySelector("#message-form");
+
+    // Validation simple côté client
+    if (nom.length < 2) return (zoneMsg.textContent = "Merci d'indiquer votre nom.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (zoneMsg.textContent = "Adresse e-mail invalide.");
+    if (message.length < 10) return (zoneMsg.textContent = "Votre message doit contenir au moins 10 caractères.");
+
+    zoneMsg.textContent = "Merci " + nom + " ! Votre message a bien été envoyé.";
+    form.reset();
+    notifier("Message envoyé ✔");
+  });
+}
+
+/* ---------- 9. Éléments communs (menu, recherche globale) ---------- */
+function initCommun() {
+  majCompteur();
+
+  // Menu mobile
+  const burger = document.querySelector("#burger");
+  const liens = document.querySelector("#nav-links");
+  if (burger && liens) {
+    burger.addEventListener("click", () => liens.classList.toggle("open"));
+  }
+
+  // Barre de recherche de l'en-tête : redirige vers la page produits
+  document.querySelectorAll("form.search-bar").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      const champ = form.querySelector("input");
+      // Sur la page produits, le filtrage est déjà instantané
+      if (document.querySelector("#grille-produits")) {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      const base = location.pathname.includes("/pages/") ? "produits.html" : "pages/produits.html";
+      location.href = base + "?q=" + encodeURIComponent(champ.value);
+    });
+  });
+
+  // Délégation globale : bouton « Ajouter » des cartes produits
+  document.addEventListener("click", (e) => {
+    const add = e.target.closest("[data-add]");
+    if (add) return ajouterAuPanier(Number(add.dataset.add));
+
+    const plus = e.target.closest("[data-plus]");
+    if (plus) return changerQuantite(Number(plus.dataset.plus), 1);
+
+    const minus = e.target.closest("[data-minus]");
+    if (minus) return changerQuantite(Number(minus.dataset.minus), -1);
+
+    const rem = e.target.closest("[data-remove]");
+    if (rem) return supprimerDuPanier(Number(rem.dataset.remove));
+  });
+}
+
+/* ---------- 10. Démarrage ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  initCommun();
+  initAccueil();
+  initPageProduits();
+  initPagePanier();
+  initContact();
+
+  // Pré-remplissage de la recherche depuis l'URL (?q=...)
+  const q = new URLSearchParams(location.search).get("q");
+  const champ = document.querySelector("#recherche-produits");
+  if (q && champ) {
+    champ.value = q;
+    champ.dispatchEvent(new Event("input"));
+  }
+});

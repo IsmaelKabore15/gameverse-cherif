@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cherif's GameVerse — Boutique gaming : consoles, manettes, casques</title>
+    <meta
+      name="description"
+      content="Cherif's GameVerse : boutique en ligne gaming. Consoles, manettes, casques, claviers, souris et jeux vidéo au meilleur prix."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============ EN-TÊTE / NAVIGATION ============ -->
+    <header class="header">
+      <div class="container nav">
+        <a class="logo" href="index.html">Cherif's <span>GameVerse</span></a>
+
+        <!-- Barre de recherche globale -->
+        <form class="search-bar" role="search">
+          <span>🔍</span>
+          <input type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit" />
+        </form>
+
+        <!-- Liens de navigation -->
+        <ul class="nav-links" id="nav-links">
+          <li><a class="active" href="index.html">Accueil</a></li>
+          <li><a href="pages/produits.html">Produits</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+
+        <a class="cart-btn" href="pages/panier.html">🛒 Panier <span class="cart-count">0</span></a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ SECTION HÉRO ============ -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="badge">Livraison 24h • Garantie 2 ans</span>
+            <h1>Ton setup gaming, <em>niveau supérieur</em>.</h1>
+            <p>
+              Consoles dernière génération, manettes de précision, casques immersifs et jeux vidéo cultes. Tout
+              l'univers du gaming réuni dans une seule boutique.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <a class="btn btn-primary" href="pages/produits.html">Découvrir les produits</a>
+              <a class="btn btn-ghost" href="pages/contact.html">Nous contacter</a>
+            </div>
+          </div>
+          <img
+            class="hero-img"
+            src="images/hero.jpg"
+            alt="Manette, casque et clavier gaming éclairés en bleu néon"
+            width="1600"
+            height="900"
+          />
+        </div>
+      </section>
+
+      <!-- ============ CATÉGORIES ============ -->
+      <section class="section container">
+        <div class="section-head">
+          <div>
+            <h2>Nos catégories</h2>
+            <p>Trouve exactement ce qu'il te faut, en un clic.</p>
+          </div>
+          <a class="btn btn-ghost" href="pages/produits.html">Tout voir</a>
+        </div>
+        <!-- Rempli dynamiquement par js/script.js -->
+        <div class="categories" id="grille-categories"></div>
+      </section>
+
+      <!-- ============ PRODUITS POPULAIRES ============ -->
+      <section class="section container">
+        <div class="section-head">
+          <div>
+            <h2>Sélection du moment</h2>
+            <p>Les produits les plus demandés par la communauté.</p>
+          </div>
+        </div>
+        <div class="products-grid" id="grille-populaires"></div>
+      </section>
+    </main>
+
+    <!-- ============ PIED DE PAGE ============ -->
+    <footer class="footer">
+      <div class="container">© 2026 Cherif's GameVerse — Tous droits réservés.</div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

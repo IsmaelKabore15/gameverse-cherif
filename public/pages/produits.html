@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produits — Cherif's GameVerse</title>
+    <meta
+      name="description"
+      content="Tous les produits gaming de Cherif's GameVerse : consoles, manettes, casques, claviers, souris et jeux vidéo."
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- ============ EN-TÊTE ============ -->
+    <header class="header">
+      <div class="container nav">
+        <a class="logo" href="../index.html">Cherif's <span>GameVerse</span></a>
+
+        <!-- Barre de recherche : filtre les produits en direct -->
+        <form class="search-bar" role="search">
+          <span>🔍</span>
+          <input
+            type="search"
+            id="recherche-produits"
+            placeholder="Rechercher un produit..."
+            aria-label="Rechercher un produit"
+          />
+        </form>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a class="active" href="produits.html">Produits</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <a class="cart-btn" href="panier.html">🛒 Panier <span class="cart-count">0</span></a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="container page-head">
+        <h1>Tous nos produits</h1>
+        <p>Filtre par catégorie ou utilise la recherche pour aller plus vite.</p>
+      </section>
+
+      <section class="section container" style="padding-top: 28px">
+        <!-- Puces de filtre générées en JavaScript -->
+        <div class="filters" id="filtres"></div>
+        <div class="products-grid" id="grille-produits"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">© 2026 Cherif's GameVerse — Tous droits réservés.</div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

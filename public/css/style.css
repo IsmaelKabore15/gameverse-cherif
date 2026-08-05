@@ -1,19 +1,21 @@
 /* =========================================================
    Cherif's GameVerse — Feuille de style principale
-   Palette : noir (#0a0d14), bleu (#1e90ff) et blanc (#ffffff)
+   Palette claire : blanc (#ffffff), bleu (#1e90ff) et encre foncée (#0b1220)
    ========================================================= */
 
-/* ---------- 1. Variables globales ---------- */
+/* ---------- 1. Variables globales ----------
+   Les noms historiques sont conservés, mais les valeurs sont désormais claires :
+   --noir* = fonds clairs, --blanc = couleur du texte fort. */
 :root {
-  --noir: #0a0d14;
-  --noir-2: #111624;
-  --noir-3: #171d2e;
+  --noir: #ffffff; /* fond principal de la page */
+  --noir-2: #f7f9fc; /* surfaces (cartes, en-têtes de section) */
+  --noir-3: #eef2f8; /* surfaces secondaires */
   --bleu: #1e90ff;
-  --bleu-clair: #64b5ff;
-  --blanc: #ffffff;
-  --gris: #9aa6bd;
-  --bordure: rgba(255, 255, 255, 0.08);
-  --ombre: 0 18px 40px -18px rgba(30, 144, 255, 0.45);
+  --bleu-clair: #0b6fd0;
+  --blanc: #0b1220; /* texte principal (encre foncée) */
+  --gris: #5c6a83; /* texte secondaire */
+  --bordure: rgba(11, 18, 32, 0.1);
+  --ombre: 0 18px 40px -22px rgba(30, 144, 255, 0.35);
   --radius: 16px;
 }
 

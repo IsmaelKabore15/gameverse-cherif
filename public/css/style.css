@@ -374,13 +374,22 @@ img {
 
 .product-thumb {
   position: relative;
-  height: 160px;
-  display: grid;
-  place-items: center;
-  font-size: 3rem;
-  background:
-    radial-gradient(circle at 50% 120%, rgba(30, 144, 255, 0.35), transparent 60%),
-    var(--noir-3);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--blanc); /* fond clair : met en valeur les photos produits */
+}
+
+/* Photo du produit : entièrement visible, léger zoom au survol */
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-thumb img {
+  transform: scale(1.06);
 }
 
 .product-tag {
@@ -479,10 +488,15 @@ img {
 .cart-thumb {
   height: 72px;
   border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 1.8rem;
-  background: var(--noir-3);
+  overflow: hidden;
+  background: var(--blanc);
+}
+
+.cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
 }
 
 .qty {
@@ -731,5 +745,45 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
+  }
+}
+
+/* ---------- 16. Bandeau de confiance (accueil) ---------- */
+.trust-bar {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.trust-bar li {
+  background: var(--noir-2);
+  border: 1px solid var(--bordure);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trust-bar strong {
+  font-size: 0.95rem;
+}
+
+.trust-bar span {
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 980px) {
+  .trust-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .trust-bar {
+    grid-template-columns: 1fr;
   }
 }

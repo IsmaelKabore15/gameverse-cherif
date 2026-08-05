@@ -5,28 +5,215 @@
    ========================================================= */
 
 /* ---------- 1. Catalogue de produits ----------
-   Chaque produit possède : id, nom, catégorie, prix, icône et étiquette. */
+   Chaque produit possède : id, nom, catégorie, prix (FCFA), image et étiquette.
+   Les visuels sont de véritables photos produits. */
 const PRODUITS = [
-  { id: 1, nom: "Console NextGen X Pro", categorie: "Consoles", prix: 549.99, icone: "🎮", tag: "Nouveau" },
-  { id: 2, nom: "Console Portable Vortex", categorie: "Consoles", prix: 349.0, icone: "📱", tag: "" },
-  { id: 3, nom: "Console Retro Arcade 8Bit", categorie: "Consoles", prix: 129.5, icone: "🕹️", tag: "" },
-  { id: 4, nom: "Manette Elite Wireless", categorie: "Manettes", prix: 89.99, icone: "🎮", tag: "Top" },
-  { id: 5, nom: "Manette Pro Hall Effect", categorie: "Manettes", prix: 64.9, icone: "🎯", tag: "" },
-  { id: 6, nom: "Manette Arcade Fight Stick", categorie: "Manettes", prix: 119.0, icone: "🕹️", tag: "" },
-  { id: 7, nom: "Casque Surround 7.1 Blue", categorie: "Casques", prix: 99.99, icone: "🎧", tag: "Promo" },
-  { id: 8, nom: "Casque Sans Fil StudioX", categorie: "Casques", prix: 149.0, icone: "🎧", tag: "" },
-  { id: 9, nom: "Casque Léger AirPlay", categorie: "Casques", prix: 59.0, icone: "🎧", tag: "" },
-  { id: 10, nom: "Clavier Mécanique RGB TKL", categorie: "Claviers", prix: 109.9, icone: "⌨️", tag: "Top" },
-  { id: 11, nom: "Clavier Optique 60% Blue", categorie: "Claviers", prix: 89.0, icone: "⌨️", tag: "" },
-  { id: 12, nom: "Clavier Sans Fil Silent", categorie: "Claviers", prix: 74.5, icone: "⌨️", tag: "" },
-  { id: 13, nom: "Souris Ultra Light 45g", categorie: "Souris", prix: 69.99, icone: "🖱️", tag: "Nouveau" },
-  { id: 14, nom: "Souris MMO 12 Boutons", categorie: "Souris", prix: 79.0, icone: "🖱️", tag: "" },
-  { id: 15, nom: "Souris Esport 8K Hz", categorie: "Souris", prix: 129.0, icone: "🖱️", tag: "" },
-  { id: 16, nom: "Galaxy Racer 2026", categorie: "Jeux vidéo", prix: 69.99, icone: "💿", tag: "Précommande" },
-  { id: 17, nom: "Shadow Legion IV", categorie: "Jeux vidéo", prix: 59.99, icone: "💿", tag: "" },
-  { id: 18, nom: "Football Stars 26", categorie: "Jeux vidéo", prix: 54.99, icone: "💿", tag: "" },
-  { id: 19, nom: "Neon Drift Ultimate", categorie: "Jeux vidéo", prix: 39.99, icone: "💿", tag: "Promo" },
-  { id: 20, nom: "Space Farm Odyssey", categorie: "Jeux vidéo", prix: 29.99, icone: "💿", tag: "" },
+  /* --- Consoles --- */
+  {
+    id: 1,
+    nom: "Console Xbox Series X Standard",
+    categorie: "Consoles",
+    prix: 518900,
+    tag: "Top vente",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/512ulOXnvYL._AC_SL1080.jpg",
+  },
+  {
+    id: 2,
+    nom: "Console Nintendo Switch (Modèle OLED)",
+    categorie: "Consoles",
+    prix: 259900,
+    tag: "Nouveau",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/717_hg61LNL._AC_SL1500.jpg",
+  },
+  {
+    id: 3,
+    nom: "Console Nintendo Switch Lite Grise",
+    categorie: "Consoles",
+    prix: 169900,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/oTtsp2BKS9fKXS7YGgDmLjcjI0othvhsqNPeZouU.webp",
+  },
+
+  /* --- Manettes --- */
+  {
+    id: 4,
+    nom: "Manette PlayStation 5 Custom God of War",
+    categorie: "Manettes",
+    prix: 84900,
+    tag: "Édition limitée",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/71feD1mJTQL._AC_SL1500.jpg",
+  },
+  {
+    id: 5,
+    nom: "Manette Digital Game Player S10 (PC, TV & Console)",
+    categorie: "Manettes",
+    prix: 7500,
+    tag: "Promo",
+    image:
+      "https://cdn.shopify.com/s/files/1/2246/0541/files/GameControllerGamePadDigitalGamePlayerS10-1.webp",
+  },
+
+  /* --- Casques --- */
+  {
+    id: 6,
+    nom: "Casque Sans Fil ANC OHP-915N",
+    categorie: "Casques",
+    prix: 19900,
+    tag: "Top",
+    image:
+      "https://cdn.shopify.com/s/files/1/2246/0541/files/oraimo-Wireless-Headphones-BoomPop-N-OHP-915N-0.webp",
+  },
+  {
+    id: 7,
+    nom: "Casque Sans Fil BoomPop Air OHP-316",
+    categorie: "Casques",
+    prix: 12900,
+    tag: "",
+    image:
+      "https://cdn.shopify.com/s/files/1/2246/0541/files/oraimo-Headphone-BoomPop-Air-OHP-316-01-Main-FR.webp",
+  },
+  {
+    id: 8,
+    nom: "Casque BoomPop Pro OHP-917 Over-Ear",
+    categorie: "Casques",
+    prix: 23900,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/84124a17-1b42-41b6-8ebf-06febb7e5253.jpg",
+  },
+  {
+    id: 9,
+    nom: "Casque Bluetooth CALUS Ultra Performant",
+    categorie: "Casques",
+    prix: 11500,
+    tag: "Promo",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/001D.jpg",
+  },
+
+  /* --- Claviers --- */
+  {
+    id: 10,
+    nom: "Clavier + Souris HP CS700 Sans Fil",
+    categorie: "Claviers",
+    prix: 9900,
+    tag: "Pack",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/hp-cs700-produit-fond-blanc.png",
+  },
+  {
+    id: 11,
+    nom: "Clavier + Souris Sans Fil Oraimo OF-KK30",
+    categorie: "Claviers",
+    prix: 14900,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/1_32_9f275615-ec61-4c65-a441-faa69c006abc.jpg",
+  },
+  {
+    id: 12,
+    nom: "Clavier AZERTY + Souris Filaire Oraimo OF-KK10",
+    categorie: "Claviers",
+    prix: 12000,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/1_56.jpg",
+  },
+
+  /* --- Souris --- */
+  {
+    id: 13,
+    nom: "Souris Gaming SteelSeries Aerox 9 Wireless",
+    categorie: "Souris",
+    prix: 182950,
+    tag: "Esport",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/UgXiLfYZCDulsK4aLjb63coCoNPTqImiNhhZZvDJ.jpg",
+  },
+  {
+    id: 14,
+    nom: "Souris Sans Fil Oraimo OF-M200N Ergonomique",
+    categorie: "Souris",
+    prix: 4900,
+    tag: "Promo",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/1_34_632637a0-8536-4c38-b2c2-84e8aa3532de.jpg",
+  },
+  {
+    id: 15,
+    nom: "Souris Sans Fil Oraimo OF-M10",
+    categorie: "Souris",
+    prix: 7500,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/1_33_7d05ef34-c48a-4ce4-b929-1a49f168d821.jpg",
+  },
+  {
+    id: 16,
+    nom: "Souris DJOK Sans Fil LED 2.4G Rechargeable",
+    categorie: "Souris",
+    prix: 3500,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/SourisDjokRechargeable-Bluetooth.png",
+  },
+
+  /* --- Jeux vidéo --- */
+  {
+    id: 17,
+    nom: "DRAGON BALL : Sparking! ZERO (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 45000,
+    tag: "Nouveau",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/81zR124u-cL._AC_SL1500.jpg",
+  },
+  {
+    id: 18,
+    nom: "Call of Duty Black Ops 6 (PS4)",
+    categorie: "Jeux vidéo",
+    prix: 44900,
+    tag: "Top vente",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/81bkDW7OgML._AC_SL1500.jpg",
+  },
+  {
+    id: 19,
+    nom: "NBA 2K25 Édition Standard (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 45000,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/files/71OGdwsDkdL._AC_SL1500.jpg",
+  },
+  {
+    id: 20,
+    nom: "Battlefield 2042 (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 65000,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/81jKBuMVq_S._AC_SL1500.jpg",
+  },
+  {
+    id: 21,
+    nom: "EA Sports WWE 2K22 (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 51950,
+    tag: "Promo",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/81LaPR4wn2L._AC_SL1500.jpg",
+  },
+  {
+    id: 22,
+    nom: "F1 2021 Formule 1 (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 52500,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/81oMOySGp0S._AC_SL1500.jpg",
+  },
+  {
+    id: 23,
+    nom: "Assassin's Creed Valhalla Édition Ragnarok (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 65000,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/3hmOYOwWkxG2pD3hkAwpC6WOVUI5XeKrR6VZfPEx.jpg",
+  },
+  {
+    id: 24,
+    nom: "Crash Bandicoot 4 : It's About Time (PS4)",
+    categorie: "Jeux vidéo",
+    prix: 39900,
+    tag: "",
+    image: "https://cdn.shopify.com/s/files/1/2246/0541/products/l8.jpg",
+  },
 ];
 
 /* Liste des catégories avec leur icône (utilisée sur l'accueil et les filtres) */
@@ -44,9 +231,9 @@ const CLE_PANIER = "gameverse_panier";
 
 /* ---------- 2. Utilitaires ---------- */
 
-/** Formate un prix en euros. */
+/** Formate un prix en francs CFA (ex. 45 000 FCFA). */
 function prix(valeur) {
-  return valeur.toFixed(2).replace(".", ",") + " €";
+  return Math.round(valeur).toLocaleString("fr-FR").replace(/\u202f/g, " ") + " FCFA";
 }
 
 /** Lit le panier depuis localStorage. Retourne un tableau [{id, qte}]. */

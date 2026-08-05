@@ -58,7 +58,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 13, 20, 0.92);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bordure);
 }
@@ -117,7 +117,7 @@ img {
 }
 
 .cart-count {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.22);
   border-radius: 999px;
   padding: 0 8px;
   font-size: 0.8rem;
@@ -378,7 +378,7 @@ img {
   position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--blanc); /* fond clair : met en valeur les photos produits */
+  background: #ffffff; /* fond blanc : met en valeur les photos produits */
 }
 
 /* Photo du produit : entièrement visible, léger zoom au survol */
@@ -491,7 +491,8 @@ img {
   height: 72px;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--blanc);
+  background: #ffffff;
+  border: 1px solid var(--bordure);
 }
 
 .cart-thumb img {

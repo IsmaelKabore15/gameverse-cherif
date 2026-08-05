@@ -332,7 +332,7 @@ function carteProduit(p) {
     <article class="product-card">
       <div class="product-thumb">
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-        <span>${p.icone}</span>
+        <img src="${p.image}" alt="${p.nom}" loading="lazy" width="400" height="400" />
       </div>
       <div class="product-body">
         <span class="product-cat">${p.categorie}</span>

@@ -374,13 +374,22 @@ img {
 
 .product-thumb {
   position: relative;
-  height: 160px;
-  display: grid;
-  place-items: center;
-  font-size: 3rem;
-  background:
-    radial-gradient(circle at 50% 120%, rgba(30, 144, 255, 0.35), transparent 60%),
-    var(--noir-3);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--blanc); /* fond clair : met en valeur les photos produits */
+}
+
+/* Photo du produit : entièrement visible, léger zoom au survol */
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-thumb img {
+  transform: scale(1.06);
 }
 
 .product-tag {

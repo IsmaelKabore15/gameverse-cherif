@@ -440,7 +440,7 @@ function afficherPanier() {
         if (!p) return "";
         return `
         <div class="cart-item">
-          <div class="cart-thumb">${p.icone}</div>
+          <div class="cart-thumb"><img src="${p.image}" alt="${p.nom}" loading="lazy" /></div>
           <div>
             <span class="product-cat">${p.categorie}</span>
             <h3 class="product-name">${p.nom}</h3>

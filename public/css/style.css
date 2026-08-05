@@ -109,7 +109,7 @@ img {
   padding: 9px 16px;
   border-radius: 999px;
   background: var(--bleu);
-  color: var(--blanc);
+  color: #ffffff;
   font-weight: 600;
   font-size: 0.9rem;
   border: none;
@@ -247,7 +247,7 @@ img {
 
 .btn-primary {
   background: var(--bleu);
-  color: var(--blanc);
+  color: #ffffff;
   box-shadow: var(--ombre);
 }
 
@@ -345,7 +345,7 @@ img {
 .chip.active {
   background: var(--bleu);
   border-color: var(--bleu);
-  color: var(--blanc);
+  color: #ffffff;
 }
 
 /* ---------- 9. Cartes produits ---------- */
@@ -404,7 +404,7 @@ img {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--bleu);
-  color: var(--blanc);
+  color: #ffffff;
 }
 
 .product-body {
@@ -455,7 +455,7 @@ img {
 
 .add-btn:hover {
   background: var(--bleu);
-  color: var(--blanc);
+  color: #ffffff;
 }
 
 /* Message quand aucun résultat */
@@ -637,7 +637,7 @@ img {
   left: 50%;
   transform: translate(-50%, 140%);
   background: var(--bleu);
-  color: var(--blanc);
+  color: #ffffff;
   padding: 12px 22px;
   border-radius: 999px;
   font-size: 0.9rem;

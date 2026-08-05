@@ -461,7 +461,8 @@ function afficherPanier() {
 
   // Mise à jour du récapitulatif
   const sousTotal = totalPanier();
-  const livraison = sousTotal > 0 && sousTotal < 100 ? 4.99 : 0;
+  // Livraison offerte à Abidjan dès 50 000 FCFA d'achat
+  const livraison = sousTotal > 0 && sousTotal < 50000 ? 2000 : 0;
   const set = (sel, val) => {
     const el = document.querySelector(sel);
     if (el) el.textContent = val;

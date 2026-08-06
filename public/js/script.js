@@ -647,11 +647,39 @@ function initPagePanier() {
   const btnCommander = document.querySelector("#commander");
   if (btnCommander) {
     btnCommander.addEventListener("click", () => {
-      if (!lirePanier().length) return notifier("Votre panier est vide");
-      notifier("Commande simulée : merci pour votre achat ! 🎉");
-      viderPanier();
+      const panier = lirePanier();
+      if (!panier.length) return notifier("Votre panier est vide");
+
+      // Construction du récapitulatif de commande envoyé sur WhatsApp
+      const lignes = panier
+        .map((l) => {
+          const p = trouverProduit(l.id);
+          if (!p) return "";
+          return `• ${p.nom} × ${l.qte} — ${prix(p.prix * l.qte)}`;
+        })
+        .filter(Boolean);
+
+      const sousTotal = totalPanier();
+      const livraison = sousTotal > 0 && sousTotal < 50000 ? 2000 : 0;
+
+      const message = [
+        "Bonjour Cherif's GameVerse 👋",
+        "Je souhaite passer la commande suivante :",
+        "",
+        ...lignes,
+        "",
+        "Sous-total : " + prix(sousTotal),
+        "Livraison : " + (livraison === 0 ? "Gratuite" : prix(livraison)),
+        "TOTAL : " + prix(sousTotal + livraison),
+        "",
+        "Merci de me confirmer la disponibilité et la livraison.",
+      ].join("\n");
+
+      window.open("https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(message), "_blank");
+      notifier("Commande envoyée sur WhatsApp 🟢");
     });
   }
+
 }
 
 /* ---------- 8. Page Contact ---------- */

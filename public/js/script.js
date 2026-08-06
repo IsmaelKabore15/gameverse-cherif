@@ -212,19 +212,175 @@ const PRODUITS = [
     categorie: "Jeux vidéo",
     prix: 39900,
     tag: "",
+    desc: "Plateforme 3D nerveuse, idéale en famille. Compatible PS4 et PS5.",
     image: "https://cdn.shopify.com/s/files/1/2246/0541/products/l8.jpg",
+  },
+
+  /* --- Consoles PlayStation (photos studio locales) --- */
+  {
+    id: 25,
+    nom: "Console PlayStation 2 Slim + 1 manette",
+    categorie: "PlayStation",
+    prix: 65000,
+    tag: "Retro",
+    desc: "La légende du rétro-gaming, révisée et testée. Livrée avec 1 manette, câbles AV et alimentation. Lecture DVD incluse.",
+    image: "images/ps2.jpg",
+  },
+  {
+    id: 26,
+    nom: "Console PlayStation 3 Super Slim 500 Go",
+    categorie: "PlayStation",
+    prix: 125000,
+    tag: "Bon plan",
+    desc: "Disque dur 500 Go, lecteur Blu-ray et manette sans fil. Parfaite pour rejouer aux grands classiques PS3.",
+    image: "images/ps3.jpg",
+  },
+  {
+    id: 27,
+    nom: "Console PlayStation 4 Slim 1 To",
+    categorie: "PlayStation",
+    prix: 195000,
+    tag: "Top vente",
+    desc: "1 To de stockage, jeux full HD fluides et catalogue immense. Livrée avec 1 manette DualShock et câble HDMI.",
+    image: "images/ps4.jpg",
+  },
+  {
+    id: 28,
+    nom: "Console PlayStation 5 Édition Standard",
+    categorie: "PlayStation",
+    prix: 449000,
+    tag: "Nouveau",
+    desc: "SSD ultra-rapide, 4K jusqu'à 120 fps, ray tracing et manette à retour haptique. Le must du gaming nouvelle génération.",
+    image: "images/ps5.jpg",
+  },
+
+  /* --- Manettes par génération --- */
+  {
+    id: 29,
+    nom: "Manette PS2 filaire DualShock 2",
+    categorie: "Manettes",
+    prix: 8500,
+    tag: "",
+    desc: "Manette filaire compatible PlayStation 2, boutons analogiques et vibration. Câble 1,8 m.",
+    image: "images/manette-retro.jpg",
+  },
+  {
+    id: 30,
+    nom: "Manette PS3 sans fil Bluetooth",
+    categorie: "Manettes",
+    prix: 14500,
+    tag: "",
+    desc: "Manette sans fil rechargeable pour PS3 et PC. Autonomie 8h, capteur de mouvement 6 axes.",
+    image: "images/manette-ps4.jpg",
+  },
+  {
+    id: 31,
+    nom: "Manette PS4 DualShock 4 sans fil",
+    categorie: "Manettes",
+    prix: 29900,
+    tag: "Top vente",
+    desc: "Pavé tactile, barre lumineuse et prise casque jack. Compatible PS4 et PC via Bluetooth ou USB.",
+    image: "images/manette-ps4.jpg",
+  },
+  {
+    id: 32,
+    nom: "Manette PS5 DualSense sans fil",
+    categorie: "Manettes",
+    prix: 45900,
+    tag: "Nouveau",
+    desc: "Retour haptique, gâchettes adaptatives et micro intégré. Recharge USB-C, autonomie 12h.",
+    image: "images/manette-ps5.jpg",
+  },
+
+  /* --- Casques gaming --- */
+  {
+    id: 33,
+    nom: "Casque Gaming RGB avec micro (PS4/PS5/PC)",
+    categorie: "Casques",
+    prix: 17900,
+    tag: "Promo",
+    desc: "Son surround 7.1 virtuel, micro antibruit flexible et coussinets mémoire de forme. Jack 3,5 mm universel.",
+    image: "images/casque-gaming.jpg",
+  },
+
+  /* --- Câbles & accessoires --- */
+  {
+    id: 34,
+    nom: "Câble HDMI 2.1 tressé 4K/8K — 2 m",
+    categorie: "Accessoires",
+    prix: 6500,
+    tag: "",
+    desc: "Bande passante 48 Gbps, 4K 120 Hz et 8K 60 Hz. Gaine tressée renforcée et connecteurs plaqués or.",
+    image: "images/hdmi.jpg",
+  },
+  {
+    id: 35,
+    nom: "Support de recharge double manettes",
+    categorie: "Accessoires",
+    prix: 12500,
+    tag: "Pratique",
+    desc: "Station de charge pour 2 manettes PS4/PS5 avec témoins LED et protection contre la surcharge.",
+    image: "images/dock-charge.jpg",
+  },
+  {
+    id: 36,
+    nom: "Carte PlayStation Store 10 000 FCFA",
+    categorie: "Cartes cadeaux",
+    prix: 11500,
+    tag: "",
+    desc: "Code envoyé instantanément par WhatsApp. Achetez jeux, DLC et abonnements sur le PlayStation Store.",
+    image: "images/carte-psn.jpg",
+  },
+  {
+    id: 37,
+    nom: "Carte PlayStation Store 25 000 FCFA",
+    categorie: "Cartes cadeaux",
+    prix: 27500,
+    tag: "Populaire",
+    desc: "Recharge de compte PSN pour jeux, PS Plus et contenus additionnels. Livraison du code par WhatsApp.",
+    image: "images/carte-psn.jpg",
+  },
+
+  /* --- Stockage --- */
+  {
+    id: 38,
+    nom: "Disque dur externe 1 To (PS4/PS5/PC)",
+    categorie: "Stockage",
+    prix: 39900,
+    tag: "",
+    desc: "USB 3.0 plug & play, idéal pour étendre le stockage de votre console et sauvegarder vos jeux.",
+    image: "images/stockage.jpg",
+  },
+  {
+    id: 39,
+    nom: "SSD externe 500 Go haute vitesse",
+    categorie: "Stockage",
+    prix: 59900,
+    tag: "Rapide",
+    desc: "Jusqu'à 1050 Mo/s en lecture, boîtier aluminium compact. Compatible PS4, PS5 et PC.",
+    image: "images/stockage.jpg",
   },
 ];
 
 /* Liste des catégories avec leur icône (utilisée sur l'accueil et les filtres) */
 const CATEGORIES = [
+  { nom: "PlayStation", icone: "🕹️" },
   { nom: "Consoles", icone: "🎮" },
   { nom: "Manettes", icone: "🎯" },
   { nom: "Casques", icone: "🎧" },
+  { nom: "Jeux vidéo", icone: "💿" },
+  { nom: "Accessoires", icone: "🔌" },
+  { nom: "Stockage", icone: "💾" },
+  { nom: "Cartes cadeaux", icone: "🎁" },
   { nom: "Claviers", icone: "⌨️" },
   { nom: "Souris", icone: "🖱️" },
-  { nom: "Jeux vidéo", icone: "💿" },
 ];
+
+/* Coordonnées WhatsApp de la boutique (bouton flottant) */
+const WHATSAPP_NUMERO = "2250594727075";
+const WHATSAPP_MESSAGE =
+  "Bonjour, je suis intéressé par un produit sur Cherif's GameVerse. J'aimerais avoir plus d'informations.";
+
 
 /* Clé de sauvegarde du panier dans le navigateur */
 const CLE_PANIER = "gameverse_panier";

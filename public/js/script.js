@@ -604,7 +604,7 @@ function afficherPanier() {
         if (!p) return "";
         return `
         <div class="cart-item">
-          <div class="cart-thumb"><img src="${p.image}" alt="${p.nom}" loading="lazy" /></div>
+          <div class="cart-thumb"><img src="${urlImage(p.image)}" alt="${p.nom}" loading="lazy" /></div>
           <div>
             <span class="product-cat">${p.categorie}</span>
             <h3 class="product-name">${p.nom}</h3>
@@ -678,7 +678,25 @@ function initContact() {
 }
 
 /* ---------- 9. Éléments communs (menu, recherche globale) ---------- */
+/** Ajoute le bouton WhatsApp flottant (présent sur toutes les pages). */
+function initWhatsApp() {
+  if (document.querySelector(".whatsapp-float")) return;
+  const lien = document.createElement("a");
+  lien.className = "whatsapp-float";
+  lien.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+  lien.target = "_blank";
+  lien.rel = "noopener";
+  lien.setAttribute("aria-label", "Nous contacter sur WhatsApp");
+  lien.innerHTML = `
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor">
+      <path d="M20.5 3.5A11.9 11.9 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.3zM12 21.8c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 012.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 7 2.9a9.7 9.7 0 012.8 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.2 4.9 4.4 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.2-.2-.5-.3z"/>
+    </svg>
+    <span>WhatsApp</span>`;
+  document.body.appendChild(lien);
+}
+
 function initCommun() {
+  initWhatsApp();
   majCompteur();
 
   // Menu mobile

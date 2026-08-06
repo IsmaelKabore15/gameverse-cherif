@@ -790,3 +790,59 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- 13. Description produit ---------- */
+.product-desc {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  opacity: 0.72;
+  margin: 6px 0 10px;
+}
+
+/* ---------- 14. Bouton WhatsApp flottant ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(37, 211, 102, 0.45);
+}
+.whatsapp-float span {
+  font-size: 0.95rem;
+}
+@media (max-width: 640px) {
+  .whatsapp-float {
+    padding: 14px;
+  }
+  .whatsapp-float span {
+    display: none;
+  }
+}
+
+/* ---------- 15. Carte Google Maps (page contact) ---------- */
+.map-embed {
+  margin-top: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(11, 18, 32, 0.12);
+}
+.map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+}

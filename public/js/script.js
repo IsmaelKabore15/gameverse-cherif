@@ -392,6 +392,12 @@ function prix(valeur) {
   return Math.round(valeur).toLocaleString("fr-FR").replace(/\u202f/g, " ") + " FCFA";
 }
 
+/** Retourne l'URL d'une image (les chemins locaux sont adaptés au dossier /pages/). */
+function urlImage(chemin) {
+  if (/^https?:/.test(chemin)) return chemin;
+  return (location.pathname.includes("/pages/") ? "../" : "") + chemin;
+}
+
 /** Lit le panier depuis localStorage. Retourne un tableau [{id, qte}]. */
 function lirePanier() {
   try {
@@ -488,15 +494,17 @@ function carteProduit(p) {
     <article class="product-card">
       <div class="product-thumb">
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-        <img src="${p.image}" alt="${p.nom}" loading="lazy" width="400" height="400" />
+        <img src="${urlImage(p.image)}" alt="${p.nom}" loading="lazy" width="400" height="400" />
       </div>
       <div class="product-body">
         <span class="product-cat">${p.categorie}</span>
         <h3 class="product-name">${p.nom}</h3>
+        ${p.desc ? `<p class="product-desc">${p.desc}</p>` : ""}
         <div class="product-foot">
           <span class="product-price">${prix(p.prix)}</span>
-          <button class="add-btn" data-add="${p.id}">Ajouter</button>
+          <button class="add-btn" data-add="${p.id}">Ajouter au panier</button>
         </div>
+
       </div>
     </article>`;
 }

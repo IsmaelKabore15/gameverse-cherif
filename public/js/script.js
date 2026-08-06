@@ -212,19 +212,175 @@ const PRODUITS = [
     categorie: "Jeux vidéo",
     prix: 39900,
     tag: "",
+    desc: "Plateforme 3D nerveuse, idéale en famille. Compatible PS4 et PS5.",
     image: "https://cdn.shopify.com/s/files/1/2246/0541/products/l8.jpg",
+  },
+
+  /* --- Consoles PlayStation (photos studio locales) --- */
+  {
+    id: 25,
+    nom: "Console PlayStation 2 Slim + 1 manette",
+    categorie: "PlayStation",
+    prix: 65000,
+    tag: "Retro",
+    desc: "La légende du rétro-gaming, révisée et testée. Livrée avec 1 manette, câbles AV et alimentation. Lecture DVD incluse.",
+    image: "images/ps2.jpg",
+  },
+  {
+    id: 26,
+    nom: "Console PlayStation 3 Super Slim 500 Go",
+    categorie: "PlayStation",
+    prix: 125000,
+    tag: "Bon plan",
+    desc: "Disque dur 500 Go, lecteur Blu-ray et manette sans fil. Parfaite pour rejouer aux grands classiques PS3.",
+    image: "images/ps3.jpg",
+  },
+  {
+    id: 27,
+    nom: "Console PlayStation 4 Slim 1 To",
+    categorie: "PlayStation",
+    prix: 195000,
+    tag: "Top vente",
+    desc: "1 To de stockage, jeux full HD fluides et catalogue immense. Livrée avec 1 manette DualShock et câble HDMI.",
+    image: "images/ps4.jpg",
+  },
+  {
+    id: 28,
+    nom: "Console PlayStation 5 Édition Standard",
+    categorie: "PlayStation",
+    prix: 449000,
+    tag: "Nouveau",
+    desc: "SSD ultra-rapide, 4K jusqu'à 120 fps, ray tracing et manette à retour haptique. Le must du gaming nouvelle génération.",
+    image: "images/ps5.jpg",
+  },
+
+  /* --- Manettes par génération --- */
+  {
+    id: 29,
+    nom: "Manette PS2 filaire DualShock 2",
+    categorie: "Manettes",
+    prix: 8500,
+    tag: "",
+    desc: "Manette filaire compatible PlayStation 2, boutons analogiques et vibration. Câble 1,8 m.",
+    image: "images/manette-retro.jpg",
+  },
+  {
+    id: 30,
+    nom: "Manette PS3 sans fil Bluetooth",
+    categorie: "Manettes",
+    prix: 14500,
+    tag: "",
+    desc: "Manette sans fil rechargeable pour PS3 et PC. Autonomie 8h, capteur de mouvement 6 axes.",
+    image: "images/manette-ps4.jpg",
+  },
+  {
+    id: 31,
+    nom: "Manette PS4 DualShock 4 sans fil",
+    categorie: "Manettes",
+    prix: 29900,
+    tag: "Top vente",
+    desc: "Pavé tactile, barre lumineuse et prise casque jack. Compatible PS4 et PC via Bluetooth ou USB.",
+    image: "images/manette-ps4.jpg",
+  },
+  {
+    id: 32,
+    nom: "Manette PS5 DualSense sans fil",
+    categorie: "Manettes",
+    prix: 45900,
+    tag: "Nouveau",
+    desc: "Retour haptique, gâchettes adaptatives et micro intégré. Recharge USB-C, autonomie 12h.",
+    image: "images/manette-ps5.jpg",
+  },
+
+  /* --- Casques gaming --- */
+  {
+    id: 33,
+    nom: "Casque Gaming RGB avec micro (PS4/PS5/PC)",
+    categorie: "Casques",
+    prix: 17900,
+    tag: "Promo",
+    desc: "Son surround 7.1 virtuel, micro antibruit flexible et coussinets mémoire de forme. Jack 3,5 mm universel.",
+    image: "images/casque-gaming.jpg",
+  },
+
+  /* --- Câbles & accessoires --- */
+  {
+    id: 34,
+    nom: "Câble HDMI 2.1 tressé 4K/8K — 2 m",
+    categorie: "Accessoires",
+    prix: 6500,
+    tag: "",
+    desc: "Bande passante 48 Gbps, 4K 120 Hz et 8K 60 Hz. Gaine tressée renforcée et connecteurs plaqués or.",
+    image: "images/hdmi.jpg",
+  },
+  {
+    id: 35,
+    nom: "Support de recharge double manettes",
+    categorie: "Accessoires",
+    prix: 12500,
+    tag: "Pratique",
+    desc: "Station de charge pour 2 manettes PS4/PS5 avec témoins LED et protection contre la surcharge.",
+    image: "images/dock-charge.jpg",
+  },
+  {
+    id: 36,
+    nom: "Carte PlayStation Store 10 000 FCFA",
+    categorie: "Cartes cadeaux",
+    prix: 11500,
+    tag: "",
+    desc: "Code envoyé instantanément par WhatsApp. Achetez jeux, DLC et abonnements sur le PlayStation Store.",
+    image: "images/carte-psn.jpg",
+  },
+  {
+    id: 37,
+    nom: "Carte PlayStation Store 25 000 FCFA",
+    categorie: "Cartes cadeaux",
+    prix: 27500,
+    tag: "Populaire",
+    desc: "Recharge de compte PSN pour jeux, PS Plus et contenus additionnels. Livraison du code par WhatsApp.",
+    image: "images/carte-psn.jpg",
+  },
+
+  /* --- Stockage --- */
+  {
+    id: 38,
+    nom: "Disque dur externe 1 To (PS4/PS5/PC)",
+    categorie: "Stockage",
+    prix: 39900,
+    tag: "",
+    desc: "USB 3.0 plug & play, idéal pour étendre le stockage de votre console et sauvegarder vos jeux.",
+    image: "images/stockage.jpg",
+  },
+  {
+    id: 39,
+    nom: "SSD externe 500 Go haute vitesse",
+    categorie: "Stockage",
+    prix: 59900,
+    tag: "Rapide",
+    desc: "Jusqu'à 1050 Mo/s en lecture, boîtier aluminium compact. Compatible PS4, PS5 et PC.",
+    image: "images/stockage.jpg",
   },
 ];
 
 /* Liste des catégories avec leur icône (utilisée sur l'accueil et les filtres) */
 const CATEGORIES = [
+  { nom: "PlayStation", icone: "🕹️" },
   { nom: "Consoles", icone: "🎮" },
   { nom: "Manettes", icone: "🎯" },
   { nom: "Casques", icone: "🎧" },
+  { nom: "Jeux vidéo", icone: "💿" },
+  { nom: "Accessoires", icone: "🔌" },
+  { nom: "Stockage", icone: "💾" },
+  { nom: "Cartes cadeaux", icone: "🎁" },
   { nom: "Claviers", icone: "⌨️" },
   { nom: "Souris", icone: "🖱️" },
-  { nom: "Jeux vidéo", icone: "💿" },
 ];
+
+/* Coordonnées WhatsApp de la boutique (bouton flottant) */
+const WHATSAPP_NUMERO = "2250594727075";
+const WHATSAPP_MESSAGE =
+  "Bonjour, je suis intéressé par un produit sur Cherif's GameVerse. J'aimerais avoir plus d'informations.";
+
 
 /* Clé de sauvegarde du panier dans le navigateur */
 const CLE_PANIER = "gameverse_panier";
@@ -234,6 +390,12 @@ const CLE_PANIER = "gameverse_panier";
 /** Formate un prix en francs CFA (ex. 45 000 FCFA). */
 function prix(valeur) {
   return Math.round(valeur).toLocaleString("fr-FR").replace(/\u202f/g, " ") + " FCFA";
+}
+
+/** Retourne l'URL d'une image (les chemins locaux sont adaptés au dossier /pages/). */
+function urlImage(chemin) {
+  if (/^https?:/.test(chemin)) return chemin;
+  return (location.pathname.includes("/pages/") ? "../" : "") + chemin;
 }
 
 /** Lit le panier depuis localStorage. Retourne un tableau [{id, qte}]. */
@@ -332,15 +494,17 @@ function carteProduit(p) {
     <article class="product-card">
       <div class="product-thumb">
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-        <img src="${p.image}" alt="${p.nom}" loading="lazy" width="400" height="400" />
+        <img src="${urlImage(p.image)}" alt="${p.nom}" loading="lazy" width="400" height="400" />
       </div>
       <div class="product-body">
         <span class="product-cat">${p.categorie}</span>
         <h3 class="product-name">${p.nom}</h3>
+        ${p.desc ? `<p class="product-desc">${p.desc}</p>` : ""}
         <div class="product-foot">
           <span class="product-price">${prix(p.prix)}</span>
-          <button class="add-btn" data-add="${p.id}">Ajouter</button>
+          <button class="add-btn" data-add="${p.id}">Ajouter au panier</button>
         </div>
+
       </div>
     </article>`;
 }
@@ -440,7 +604,7 @@ function afficherPanier() {
         if (!p) return "";
         return `
         <div class="cart-item">
-          <div class="cart-thumb"><img src="${p.image}" alt="${p.nom}" loading="lazy" /></div>
+          <div class="cart-thumb"><img src="${urlImage(p.image)}" alt="${p.nom}" loading="lazy" /></div>
           <div>
             <span class="product-cat">${p.categorie}</span>
             <h3 class="product-name">${p.nom}</h3>
@@ -514,7 +678,25 @@ function initContact() {
 }
 
 /* ---------- 9. Éléments communs (menu, recherche globale) ---------- */
+/** Ajoute le bouton WhatsApp flottant (présent sur toutes les pages). */
+function initWhatsApp() {
+  if (document.querySelector(".whatsapp-float")) return;
+  const lien = document.createElement("a");
+  lien.className = "whatsapp-float";
+  lien.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+  lien.target = "_blank";
+  lien.rel = "noopener";
+  lien.setAttribute("aria-label", "Nous contacter sur WhatsApp");
+  lien.innerHTML = `
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor">
+      <path d="M20.5 3.5A11.9 11.9 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.3zM12 21.8c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 012.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 7 2.9a9.7 9.7 0 012.8 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.2 4.9 4.4 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.2-.2-.5-.3z"/>
+    </svg>
+    <span>WhatsApp</span>`;
+  document.body.appendChild(lien);
+}
+
 function initCommun() {
+  initWhatsApp();
   majCompteur();
 
   // Menu mobile

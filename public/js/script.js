@@ -215,6 +215,42 @@ const PRODUITS = [
     desc: "Plateforme 3D nerveuse, idéale en famille. Compatible PS4 et PS5.",
     image: "https://cdn.shopify.com/s/files/1/2246/0541/products/l8.jpg",
   },
+  {
+    id: 40,
+    nom: "Jeu de Football Édition 2026 (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 45000,
+    tag: "Nouveau",
+    desc: "Le jeu de foot le plus réaliste : modes carrière, équipes africaines et matchs en ligne. Compatible PS5.",
+    image: "images/jeu-foot.jpg",
+  },
+  {
+    id: 41,
+    nom: "Aventure Fantasy : Le Royaume Oublié (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 48000,
+    tag: "Top vente",
+    desc: "Monde ouvert gigantesque, quêtes épiques et graphismes 4K somptueux. Plus de 100 heures de jeu.",
+    image: "images/jeu-action.jpg",
+  },
+  {
+    id: 42,
+    nom: "Course Automobile Grand Prix (PS5)",
+    categorie: "Jeux vidéo",
+    prix: 42000,
+    tag: "",
+    desc: "Sensations de vitesse extrêmes, voitures de rêve et circuits du monde entier. Jouable à 2 en écran partagé.",
+    image: "images/jeu-course.jpg",
+  },
+  {
+    id: 43,
+    nom: "Combat de Rue : Tournoi des Champions (PS4)",
+    categorie: "Jeux vidéo",
+    prix: 35000,
+    tag: "Promo",
+    desc: "Le jeu de combat culte : dizaines de personnages, combos spectaculaires et mode versus entre amis.",
+    image: "images/jeu-combat.jpg",
+  },
 
   /* --- Consoles PlayStation (photos studio locales) --- */
   {

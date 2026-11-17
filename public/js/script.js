@@ -1,5 +1,5 @@
 /* =========================================================
-   Cherif's GameVerse — Script principal (JavaScript pur)
+   Univers de Jeux chez Scherif — Script principal (JavaScript pur)
    Gère : catalogue, recherche, filtres, panier (localStorage),
           menu mobile, formulaire de contact.
    ========================================================= */
@@ -7,7 +7,8 @@
 /* ---------- 1. Catalogue de produits ----------
    Chaque produit possède : id, nom, catégorie, prix (FCFA), image et étiquette.
    Les visuels sont de véritables photos produits. */
-const PRODUITS = [
+/* Catalogue de secours, utilisé seulement si la base de données est injoignable. */
+const PRODUITS_LOCAUX = [
   /* --- Consoles --- */
   {
     id: 1,
@@ -398,6 +399,39 @@ const PRODUITS = [
   },
 ];
 
+/* Catalogue actif : chargé depuis la base de données (géré dans l'espace admin). */
+let PRODUITS = PRODUITS_LOCAUX.map((p) => ({ ...p, disponible: true }));
+
+/** Charge les produits depuis la base de données. Garde le catalogue local en cas d'échec. */
+async function chargerProduits() {
+  const cfg = window.UDJ_CONFIG;
+  if (!cfg) return;
+  try {
+    const rep = await fetch(cfg.url + "/rest/v1/products?select=*&order=ordre.asc,id.asc", {
+      headers: { apikey: cfg.key },
+    });
+    if (!rep.ok) throw new Error("HTTP " + rep.status);
+    const lignes = await rep.json();
+    if (!Array.isArray(lignes) || !lignes.length) return;
+    PRODUITS = lignes.map((l) => ({
+      id: Number(l.id),
+      nom: l.nom,
+      categorie: l.categorie,
+      prix: l.prix,
+      tag: l.tag,
+      desc: l.description,
+      image: l.image,
+      disponible: l.disponible,
+    }));
+    // Ajoute les nouvelles catégories créées dans l'admin
+    PRODUITS.forEach((p) => {
+      if (!CATEGORIES.some((c) => c.nom === p.categorie)) CATEGORIES.push({ nom: p.categorie, icone: "⭐" });
+    });
+  } catch (e) {
+    console.warn("Catalogue local utilisé :", e);
+  }
+}
+
 /* Liste des catégories avec leur icône (utilisée sur l'accueil et les filtres) */
 const CATEGORIES = [
   { nom: "PlayStation", icone: "🕹️" },
@@ -415,7 +449,7 @@ const CATEGORIES = [
 /* Coordonnées WhatsApp de la boutique (bouton flottant) */
 const WHATSAPP_NUMERO = "2250594727075";
 const WHATSAPP_MESSAGE =
-  "Bonjour, je suis intéressé par un produit sur Cherif's GameVerse. J'aimerais avoir plus d'informations.";
+  "Bonjour, je suis intéressé par un produit sur Univers de Jeux chez Scherif. J'aimerais avoir plus d'informations.";
 
 
 /* Clé de sauvegarde du panier dans le navigateur */
@@ -430,7 +464,8 @@ function prix(valeur) {
 
 /** Retourne l'URL d'une image (les chemins locaux sont adaptés au dossier /pages/). */
 function urlImage(chemin) {
-  if (/^https?:/.test(chemin)) return chemin;
+  if (!chemin) return (location.pathname.includes("/pages/") ? "../" : "") + "images/hero.jpg";
+  if (/^https?:|^\//.test(chemin)) return chemin;
   return (location.pathname.includes("/pages/") ? "../" : "") + chemin;
 }
 
@@ -472,6 +507,8 @@ function notifier(message) {
 
 /** Ajoute un produit au panier (ou augmente sa quantité). */
 function ajouterAuPanier(id) {
+  const produit = trouverProduit(id);
+  if (!produit || produit.disponible === false) return notifier("Produit indisponible pour le moment");
   const panier = lirePanier();
   const ligne = panier.find((l) => l.id === id);
   if (ligne) {
@@ -527,9 +564,9 @@ function majCompteur() {
 /** Construit le HTML d'une carte produit. */
 function carteProduit(p) {
   return `
-    <article class="product-card">
+    <article class="product-card${p.disponible === false ? " is-out" : ""}">
       <div class="product-thumb">
-        ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
+        ${p.disponible === false ? `<span class="product-tag out">Rupture</span>` : p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
         <img src="${urlImage(p.image)}" alt="${p.nom}" loading="lazy" width="400" height="400" />
       </div>
       <div class="product-body">
@@ -538,7 +575,11 @@ function carteProduit(p) {
         ${p.desc ? `<p class="product-desc">${p.desc}</p>` : ""}
         <div class="product-foot">
           <span class="product-price">${prix(p.prix)}</span>
-          <button class="add-btn" data-add="${p.id}">Ajouter au panier</button>
+          ${
+            p.disponible === false
+              ? `<button class="add-btn" disabled>Indisponible</button>`
+              : `<button class="add-btn" data-add="${p.id}">Ajouter au panier</button>`
+          }
         </div>
 
       </div>
@@ -699,7 +740,7 @@ function initPagePanier() {
       const livraison = sousTotal > 0 && sousTotal < 50000 ? 2000 : 0;
 
       const message = [
-        "Bonjour Cherif's GameVerse 👋",
+        "Bonjour Univers de Jeux chez Scherif 👋",
         "Je souhaite passer la commande suivante :",
         "",
         ...lignes,
@@ -759,6 +800,15 @@ function initWhatsApp() {
   document.body.appendChild(lien);
 }
 
+/** Remplace le texte du logo par l'image officielle de la boutique. */
+function initLogo() {
+  const cfg = window.UDJ_CONFIG;
+  if (!cfg || !cfg.logo) return;
+  document.querySelectorAll("a.logo").forEach((a) => {
+    a.innerHTML = `<img src="${cfg.logo}" alt="Univers de Jeux chez Scherif" width="52" height="52" /><span class="logo-text">Univers de Jeux<small>chez Scherif</small></span>`;
+  });
+}
+
 function initCommun() {
   initWhatsApp();
   majCompteur();
@@ -802,8 +852,10 @@ function initCommun() {
 }
 
 /* ---------- 10. Démarrage ---------- */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   initCommun();
+  initLogo();
+  await chargerProduits();
   initAccueil();
   initPageProduits();
   initPagePanier();

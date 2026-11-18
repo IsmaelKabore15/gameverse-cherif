@@ -1,0 +1,31 @@
+/* Styles de l'espace propriétaire */
+.admin { padding: 40px 20px 80px; }
+.muted { color: var(--gris); }
+.auth-box { max-width: 420px; margin: 40px auto; }
+.auth-box h1 { font-size: 1.5rem; }
+.admin-search { background: var(--noir-2); border: 1px solid var(--bordure); color: var(--blanc); border-radius: 999px; padding: 10px 16px; font: inherit; min-width: 220px; }
+.admin-list { display: grid; gap: 10px; }
+.admin-row { display: grid; grid-template-columns: 64px 1fr 150px auto; gap: 14px; align-items: center; background: var(--noir-2); border: 1px solid var(--bordure); border-radius: 14px; padding: 10px 14px; }
+.admin-row img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 10px; padding: 4px; }
+.admin-row .nom { font-weight: 700; }
+.admin-row .cat { color: #7aa2ff; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.admin-row.off { opacity: .6; }
+.prix-input { width: 100%; background: var(--noir-3); border: 1px solid var(--bordure); color: var(--bleu-clair); border-radius: 10px; padding: 8px 10px; font: inherit; font-weight: 700; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--bordure); background: var(--noir-3); color: var(--blanc); cursor: pointer; font: inherit; font-size: .85rem; }
+.mini:hover { border-color: var(--bleu); }
+.mini.danger:hover { border-color: #ff5a5a; color: #ff8a8a; }
+.mini.on { color: #4ade80; }
+.editor { margin: auto; border: none; background: transparent; width: min(720px, 94vw); padding: 0; }
+.editor::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field.check label { display: flex; gap: 8px; align-items: center; color: var(--blanc); margin-top: 28px; }
+.field.check input { width: auto; }
+.img-row { display: flex; gap: 12px; align-items: center; }
+.img-row img { width: 90px; height: 90px; object-fit: contain; background: #fff; border-radius: 12px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; }
+@media (max-width: 760px) {
+  .admin-row { grid-template-columns: 56px 1fr; }
+  .admin-row .prix-cell, .admin-row .row-actions { grid-column: 1 / -1; }
+  .grid2 { grid-template-columns: 1fr; }
+}

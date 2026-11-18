@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Espace propriétaire — Univers de Jeux chez Scherif</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <a class="logo" href="../index.html">Univers de Jeux <span>chez Scherif</span></a>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Boutique</a></li>
+          <li><a class="active" href="admin.html">Administration</a></li>
+        </ul>
+        <button class="btn btn-ghost" id="deconnexion" hidden>Se déconnecter</button>
+      </div>
+    </header>
+
+    <main class="container admin">
+      <!-- Connexion -->
+      <section id="vue-connexion" hidden>
+        <form class="form auth-box" id="form-connexion">
+          <h1>Espace propriétaire</h1>
+          <p class="muted">Réservé au propriétaire de la boutique.</p>
+          <div class="field"><label for="a-email">E-mail</label><input id="a-email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="a-mdp">Mot de passe</label><input id="a-mdp" type="password" required minlength="8" autocomplete="current-password" /></div>
+          <p class="form-msg" id="msg-auth" role="status"></p>
+          <button class="btn btn-primary" type="submit" id="btn-connexion">Se connecter</button>
+          <button class="btn btn-ghost" type="button" id="btn-inscription">Créer le compte propriétaire</button>
+        </form>
+      </section>
+
+      <!-- Accès refusé -->
+      <section id="vue-refus" hidden>
+        <div class="form auth-box"><h1>Accès refusé</h1><p class="muted">Ce compte n'est pas le compte propriétaire.</p></div>
+      </section>
+
+      <!-- Tableau de bord -->
+      <section id="vue-admin" hidden>
+        <div class="section-head">
+          <div><h1>Gestion des produits</h1><p class="muted" id="stats"></p></div>
+          <button class="btn btn-primary" id="btn-nouveau">+ Ajouter un produit</button>
+        </div>
+        <div class="filters">
+          <input class="admin-search" id="a-recherche" type="search" placeholder="Rechercher un produit..." />
+          <select class="admin-search" id="a-filtre-cat"><option value="">Toutes les catégories</option></select>
+        </div>
+        <div id="liste-admin" class="admin-list"></div>
+      </section>
+    </main>
+
+    <!-- Fenêtre d'édition -->
+    <dialog id="editeur" class="editor">
+      <form class="form" id="form-produit" method="dialog">
+        <h2 id="titre-editeur">Produit</h2>
+        <div class="grid2">
+          <div class="field"><label>Nom</label><input name="nom" required maxlength="150" /></div>
+          <div class="field"><label>Catégorie</label><input name="categorie" list="liste-cats" required maxlength="60" /></div>
+          <div class="field"><label>Prix (FCFA)</label><input name="prix" type="number" min="0" step="1" required /></div>
+          <div class="field"><label>Étiquette (ex. Nouveau, Promo)</label><input name="tag" maxlength="30" /></div>
+          <div class="field"><label>Ordre d'affichage</label><input name="ordre" type="number" step="1" /></div>
+          <div class="field check"><label><input name="disponible" type="checkbox" /> Disponible en stock</label></div>
+        </div>
+        <div class="field"><label>Description</label><textarea name="description" maxlength="600"></textarea></div>
+        <div class="field">
+          <label>Image</label>
+          <div class="img-row">
+            <img id="apercu" alt="Aperçu" />
+            <div style="flex:1">
+              <input name="fichier" type="file" accept="image/*" />
+              <input name="image" placeholder="ou lien d'une image (https://...)" style="margin-top:8px" />
+            </div>
+          </div>
+        </div>
+        <datalist id="liste-cats"></datalist>
+        <p class="form-msg" id="msg-produit" role="status"></p>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" id="annuler">Annuler</button>
+          <button class="btn btn-primary" type="submit" id="enregistrer">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

@@ -7,15 +7,20 @@
    Les noms historiques sont conservés, mais les valeurs sont désormais claires :
    --noir* = fonds clairs, --blanc = couleur du texte fort. */
 :root {
-  --noir: #ffffff; /* fond principal de la page */
-  --noir-2: #f7f9fc; /* surfaces (cartes, en-têtes de section) */
-  --noir-3: #eef2f8; /* surfaces secondaires */
-  --bleu: #1e90ff;
-  --bleu-clair: #0b6fd0;
-  --blanc: #0b1220; /* texte principal (encre foncée) */
-  --gris: #5c6a83; /* texte secondaire */
-  --bordure: rgba(11, 18, 32, 0.1);
-  --ombre: 0 18px 40px -22px rgba(30, 144, 255, 0.35);
+  /* Thème « Univers de Jeux chez Scherif » : noir profond, or, argent, touche de bleu PlayStation.
+     Les noms historiques sont conservés : --bleu = couleur d'accent (or), --blanc = texte clair. */
+  --noir: #07070a;
+  --noir-2: #111117;
+  --noir-3: #1a1a22;
+  --bleu: #f5b301;
+  --bleu-clair: #ffd447;
+  --ps-bleu: #2f6bff;
+  --blanc: #f3f4f7;
+  --argent: #c9ced8;
+  --gris: #9aa1b0;
+  --sur-or: #0a0a0a;
+  --bordure: rgba(245, 179, 1, 0.16);
+  --ombre: 0 18px 44px -18px rgba(245, 179, 1, 0.45);
   --radius: 16px;
 }
 
@@ -27,7 +32,7 @@
 }
 
 body {
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Rajdhani", "Segoe UI", Arial, sans-serif;
   background: var(--noir);
   color: var(--blanc);
   line-height: 1.6;
@@ -58,7 +63,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(7, 7, 10, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bordure);
 }
@@ -855,3 +860,88 @@ img {
 .add-btn {
   white-space: nowrap;
 }
+
+
+/* =========================================================
+   17. Refonte premium noir & or
+   ========================================================= */
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(245, 179, 1, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(47, 107, 255, 0.1), transparent 60%),
+    var(--noir);
+  font-size: 1.05rem;
+}
+h1, h2, h3, .logo-text, .btn, .product-price {
+  font-family: "Orbitron", "Rajdhani", sans-serif;
+}
+.cart-btn, .btn-primary, .chip.active, .product-tag, .toast, .add-btn:hover {
+  color: var(--sur-or);
+}
+.btn-primary, .cart-btn {
+  background: linear-gradient(135deg, #ffe07a, var(--bleu) 45%, #c98a00);
+}
+.btn-primary:hover, .cart-btn:hover { box-shadow: 0 0 0 2px rgba(255, 212, 71, 0.35), var(--ombre); }
+.btn-ghost { border-color: rgba(201, 206, 216, 0.35); color: var(--argent); }
+.btn-ghost:hover { border-color: var(--bleu); color: var(--bleu-clair); }
+.nav-links a.active { color: var(--bleu-clair); }
+
+/* Logo image dans l'en-tête */
+a.logo { display: inline-flex; align-items: center; gap: 10px; }
+a.logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; filter: drop-shadow(0 0 10px rgba(245,179,1,.45)); }
+.logo-text { display: flex; flex-direction: column; line-height: 1; font-size: 1rem; color: var(--argent); }
+.logo-text small { color: var(--bleu); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 4px; }
+
+/* Héro */
+.hero { padding: 70px 0 90px; }
+.hero::after { background: radial-gradient(circle, rgba(245, 179, 1, 0.22), transparent 65%); }
+.hero h1 { color: var(--blanc); text-shadow: 0 2px 30px rgba(245, 179, 1, 0.18); }
+.hero h1 em {
+  background: linear-gradient(90deg, var(--ps-bleu), #7aa2ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.badge { color: var(--bleu-clair); border-color: rgba(245,179,1,.5); background: rgba(245,179,1,.1); }
+.hero-visual { position: relative; display: grid; place-items: center; }
+.hero-visual::before {
+  content: ""; position: absolute; width: 80%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,179,1,.35), transparent 65%);
+  animation: halo 4s ease-in-out infinite;
+}
+.hero-logo {
+  position: relative; width: min(440px, 90%); mix-blend-mode: lighten;
+  animation: flotte 6s ease-in-out infinite;
+  -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 72%);
+          mask-image: radial-gradient(circle, #000 62%, transparent 72%);
+}
+@keyframes flotte { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes halo { 0%,100% { opacity: .55; transform: scale(.95) } 50% { opacity: 1; transform: scale(1.05) } }
+
+/* Cartes */
+.category-card, .product-card, .trust-bar li, .summary, .info-card, .form, .cart-item {
+  background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01)), var(--noir-2);
+}
+.category-card:hover { box-shadow: var(--ombre); }
+.product-card { position: relative; }
+.product-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(245,179,1,.6), transparent 40%, rgba(47,107,255,.4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .25s ease;
+}
+.product-card:hover::before { opacity: 1; }
+.product-cat { color: #7aa2ff; }
+.product-price { color: var(--bleu-clair); }
+.add-btn { background: rgba(245,179,1,.12); border-color: rgba(245,179,1,.45); color: var(--bleu-clair); }
+.add-btn:disabled { opacity: .5; cursor: not-allowed; background: transparent; color: var(--gris); border-color: var(--bordure); }
+.product-tag.out { background: #3a3a44; color: var(--blanc); }
+.product-card.is-out .product-thumb img { filter: grayscale(.8); opacity: .6; }
+.field input, .field textarea, .field select { background: var(--noir-3); color: var(--blanc); }
+.cart-count { background: rgba(0,0,0,.25); }
+.footer a.footer-admin { color: var(--gris); text-decoration: underline; }
+.footer a.footer-admin:hover { color: var(--bleu-clair); }
+.map-embed { border-color: var(--bordure); }
+
+/* Apparition douce des cartes */
+.product-card, .category-card { animation: apparait .5s ease both; }
+@keyframes apparait { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

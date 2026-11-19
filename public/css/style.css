@@ -73,7 +73,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 0;
+  padding-block: 14px;
 }
 
 .logo {
@@ -268,7 +268,7 @@ img {
 
 /* ---------- 7. Titres de section ---------- */
 .section {
-  padding: 70px 0;
+  padding-block: 70px;
 }
 
 .section-head {
@@ -667,7 +667,7 @@ img {
 
 /* ---------- 14. Bandeau de page (pages internes) ---------- */
 .page-head {
-  padding: 54px 0 10px;
+  padding-block: 54px 10px;
 }
 
 .page-head h1 {
@@ -945,3 +945,11 @@ a.logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
 .product-card, .category-card { animation: apparait .5s ease both; }
 @keyframes apparait { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Téléphone : logo, panier et menu sur une seule ligne */
+@media (max-width: 760px) {
+  .nav .cart-btn { margin-left: auto; padding: 8px 12px; }
+  .nav .burger { order: 2; }
+  .logo-text { font-size: .85rem; }
+  a.logo img { width: 44px; height: 44px; }
+}

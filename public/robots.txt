@@ -12,3 +12,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+User-agent: *
+Disallow: /pages/admin.html
+
+Sitemap: https://gameverse-cherif.lovable.app/sitemap.xml

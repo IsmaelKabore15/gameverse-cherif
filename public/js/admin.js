@@ -26,12 +26,13 @@ function montrer(vue) {
 
 /* ---------- Session et rôle ---------- */
 async function verifier() {
-  const { data } = await sb.auth.getUser();
-  if (!data.user) return montrer("#vue-connexion");
-  const { data: estAdmin } = await sb.rpc("has_role", { _user_id: data.user.id, _role: "admin" });
-  if (!estAdmin) return montrer("#vue-refus");
+  const { data, error } = await sb.auth.getUser();
+  if (error || !data.user) return montrer("#vue-connexion");
+  const { data: estAdmin, error: roleError } = await sb.rpc("has_role", { _user_id: data.user.id, _role: "admin" });
+  if (roleError || !estAdmin) return montrer("#vue-refus");
+  $("#compte-connecte").textContent = data.user.email;
   montrer("#vue-admin");
-  charger();
+  await Promise.all([charger(), demarrerCommun()]);
 }
 
 $("#form-connexion").addEventListener("submit", async (e) => {
@@ -45,7 +46,7 @@ $("#form-connexion").addEventListener("submit", async (e) => {
 $("#btn-inscription").addEventListener("click", async () => {
   const email = $("#a-email").value.trim(), password = $("#a-mdp").value;
   if (!email || password.length < 8) return ($("#msg-auth").textContent = "Saisis un e-mail et un mot de passe (8 caractères min.).");
-  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.href } });
+  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin } });
   if (error) return ($("#msg-auth").textContent = error.message);
   $("#msg-auth").textContent = data.session ? "" : "Compte créé ! Clique sur le lien reçu par e-mail, puis connecte-toi.";
   if (data.session) verifier();
@@ -192,5 +193,5 @@ document.querySelectorAll("a.logo").forEach((a) => {
   a.innerHTML = `<img src="${cfg.logo}" alt="Univers de Jeux chez Scherif" width="52" height="52" /><span class="logo-text">Univers de Jeux<small>chez Scherif</small></span>`;
 });
 
-sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") verifier(); });
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "USER_UPDATED") setTimeout(verifier, 0); });
 verifier();

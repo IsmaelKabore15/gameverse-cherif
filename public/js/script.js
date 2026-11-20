@@ -448,6 +448,20 @@ const CATEGORIES = [
 
 /* Coordonnées WhatsApp de la boutique (bouton flottant) */
 const WHATSAPP_NUMERO = "2250594727075";
+let PARAMETRES_LIVRAISON = { delivery_fee: 2000, free_delivery_threshold: 50000 };
+async function chargerParametres() {
+  const cfg = window.UDJ_CONFIG;
+  if (!cfg) return;
+  try {
+    const response = await fetch(cfg.url + '/rest/v1/site_settings?select=delivery_fee,free_delivery_threshold&id=eq.1', { headers: { apikey: cfg.key } });
+    if (!response.ok) return;
+    const rows = await response.json();
+    if (rows[0]) PARAMETRES_LIVRAISON = rows[0];
+  } catch { /* Les tarifs existants restent le secours hors ligne. */ }
+}
+function fraisLivraison(sousTotal) {
+  return sousTotal > 0 && sousTotal < PARAMETRES_LIVRAISON.free_delivery_threshold ? PARAMETRES_LIVRAISON.delivery_fee : 0;
+}
 const WHATSAPP_MESSAGE =
   "Bonjour, je suis intéressé par un produit sur Univers de Jeux chez Scherif. J'aimerais avoir plus d'informations.";
 
@@ -703,7 +717,7 @@ function afficherPanier() {
   // Mise à jour du récapitulatif
   const sousTotal = totalPanier();
   // Livraison offerte à Abidjan dès 50 000 FCFA d'achat
-  const livraison = sousTotal > 0 && sousTotal < 50000 ? 2000 : 0;
+  const livraison = fraisLivraison(sousTotal);
   const set = (sel, val) => {
     const el = document.querySelector(sel);
     if (el) el.textContent = val;
@@ -737,7 +751,7 @@ function initPagePanier() {
         .filter(Boolean);
 
       const sousTotal = totalPanier();
-      const livraison = sousTotal > 0 && sousTotal < 50000 ? 2000 : 0;
+      const livraison = fraisLivraison(sousTotal);
 
       const message = [
         "Bonjour Univers de Jeux chez Scherif 👋",
@@ -855,7 +869,7 @@ function initCommun() {
 document.addEventListener("DOMContentLoaded", async () => {
   initCommun();
   initLogo();
-  await chargerProduits();
+  await Promise.all([chargerProduits(), chargerParametres()]);
   initAccueil();
   initPageProduits();
   initPagePanier();

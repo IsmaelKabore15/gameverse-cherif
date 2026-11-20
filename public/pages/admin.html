@@ -32,7 +32,7 @@
           <div class="field"><label for="a-mdp">Mot de passe</label><input id="a-mdp" type="password" required minlength="8" autocomplete="current-password" /></div>
           <p class="form-msg" id="msg-auth" role="status"></p>
           <button class="btn btn-primary" type="submit" id="btn-connexion">Se connecter</button>
-          <button class="btn btn-ghost" type="button" id="btn-inscription">Créer le compte propriétaire</button>
+          <button class="btn btn-ghost" type="button" id="btn-inscription">Activer mon compte autorisé</button>
         </form>
       </section>
 
@@ -43,6 +43,14 @@
 
       <!-- Tableau de bord -->
       <section id="vue-admin" hidden>
+        <p class="muted" id="compte-connecte"></p>
+        <div class="owner-tabs" role="tablist" aria-label="Gestion de la boutique">
+          <button class="btn btn-ghost" role="tab" aria-selected="true" data-tab="produits">Produits</button>
+          <button class="btn btn-ghost" role="tab" aria-selected="false" data-tab="commandes">Commandes</button>
+          <button class="btn btn-ghost" role="tab" aria-selected="false" data-tab="parametres">Paramètres</button>
+          <button class="btn btn-ghost" id="actualiser" aria-label="Actualiser" title="Actualiser">↻</button>
+        </div>
+        <div data-panel="produits" role="tabpanel">
         <div class="section-head">
           <div><h1>Gestion des produits</h1><p class="muted" id="stats"></p></div>
           <button class="btn btn-primary" id="btn-nouveau">+ Ajouter un produit</button>
@@ -52,6 +60,29 @@
           <select class="admin-search" id="a-filtre-cat"><option value="">Toutes les catégories</option></select>
         </div>
         <div id="liste-admin" class="admin-list"></div>
+        </div>
+        <div data-panel="commandes" role="tabpanel" hidden>
+          <h1>Commandes</h1>
+          <form class="form order-form" id="form-commande">
+            <h2>Enregistrer une commande WhatsApp</h2>
+            <div class="grid2">
+              <div class="field"><label for="c-nom">Client</label><input id="c-nom" name="customer_name" required maxlength="120" /></div>
+              <div class="field"><label for="c-tel">Téléphone</label><input id="c-tel" name="phone" type="tel" maxlength="30" /></div>
+              <div class="field"><label for="c-articles">Articles et quantités</label><textarea id="c-articles" name="articles" required maxlength="3000"></textarea></div>
+              <div class="field"><label for="c-total">Total (FCFA)</label><input id="c-total" name="total" type="number" min="0" step="1" required /></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Enregistrer la commande</button>
+          </form>
+          <div id="liste-commandes" class="admin-list"></div>
+        </div>
+        <div data-panel="parametres" role="tabpanel" hidden>
+          <h1>Paramètres de livraison</h1>
+          <form class="form settings-form" id="form-parametres">
+            <div class="field"><label for="s-frais">Frais de livraison (FCFA)</label><input id="s-frais" name="delivery_fee" type="number" min="0" step="1" required /></div>
+            <div class="field"><label for="s-seuil">Livraison gratuite dès (FCFA)</label><input id="s-seuil" name="free_delivery_threshold" type="number" min="0" step="1" required /></div>
+            <button class="btn btn-primary" type="submit">Enregistrer les paramètres</button>
+          </form>
+        </div>
       </section>
     </main>
 
@@ -89,6 +120,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/config.js"></script>
+    <script src="../js/admin-shared.js"></script>
     <script src="../js/admin.js"></script>
   </body>
 </html>

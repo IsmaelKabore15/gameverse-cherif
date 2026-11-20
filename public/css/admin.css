@@ -29,3 +29,15 @@
   .admin-row .prix-cell, .admin-row .row-actions { grid-column: 1 / -1; }
   .grid2 { grid-template-columns: 1fr; }
 }
+.owner-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 28px; }
+.owner-tabs [aria-selected="true"] { color: var(--bleu); border-color: var(--bleu); }
+.order-form, .settings-form { margin: 24px 0; }
+.settings-form { max-width: 600px; }
+.order-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--bordure); }
+.order-articles { white-space: pre-wrap; overflow-wrap: anywhere; }
+.order-row .admin-search { min-width: 130px; }
+#compte-connecte { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .order-row { grid-template-columns: minmax(0,1fr) auto; }
+  .order-row > div { grid-column: 1 / -1; }
+}

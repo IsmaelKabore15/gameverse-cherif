@@ -10,4 +10,6 @@
 <!-- LOVABLE:END -->
 
 - The storefront is static HTML/CSS/JS in `public/`; products live in the Cloud `products` table, read via REST in `public/js/script.js` (local array is only an offline fallback) and edited in `public/pages/admin.html`. Why: owner edits must show up on the public shop.
-- Admin rights come from `user_roles` (first account to sign up becomes admin via trigger); product images go to the private `product-images` bucket with 10-year signed URLs because public buckets are blocked in this workspace.
+- Admin authorization combines protected `user_roles` with two protected `owner_slots` bound to verified email addresses; signup never grants rights outside those slots, preventing public privilege escalation.
+- Both owners use the same static admin page and shared Cloud products, orders and delivery settings, with periodic refresh that does not interrupt editing; WhatsApp orders are entered manually because WhatsApp does not expose sent messages to this site.
+- Product images use the private `product-images` bucket with 10-year signed URLs because workspace policy blocks public buckets.

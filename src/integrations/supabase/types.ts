@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      orders: {
+        Row: {
+          articles: string
+          created_at: string
+          customer_name: string
+          id: string
+          phone: string
+          status: string
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          articles: string
+          created_at?: string
+          customer_name: string
+          id?: string
+          phone?: string
+          status?: string
+          total: number
+          updated_at?: string
+        }
+        Update: {
+          articles?: string
+          created_at?: string
+          customer_name?: string
+          id?: string
+          phone?: string
+          status?: string
+          total?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      owner_slots: {
+        Row: {
+          email: string
+          slot: number
+          user_id: string | null
+        }
+        Insert: {
+          email: string
+          slot: number
+          user_id?: string | null
+        }
+        Update: {
+          email?: string
+          slot?: number
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           categorie: string
@@ -52,6 +103,27 @@ export type Database = {
           ordre?: number
           prix?: number
           tag?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          delivery_fee: number
+          free_delivery_threshold: number
+          id: number
+          updated_at: string
+        }
+        Insert: {
+          delivery_fee?: number
+          free_delivery_threshold?: number
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          delivery_fee?: number
+          free_delivery_threshold?: number
+          id?: number
           updated_at?: string
         }
         Relationships: []

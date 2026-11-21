@@ -50,6 +50,18 @@
         <p>Filtre par catégorie ou utilise la recherche pour aller plus vite.</p>
       </section>
 
+      <!-- Conseiller IA : le client décrit son besoin, l'IA propose des produits -->
+      <section class="container conseiller" aria-labelledby="conseiller-titre">
+        <h2 id="conseiller-titre">✨ Conseiller gaming</h2>
+        <p>Décris ce que tu cherches (jeu, budget, console…) et on te propose les bons produits.</p>
+        <form id="conseiller-form">
+          <input id="conseiller-texte" type="text" maxlength="500" placeholder="Ex : un cadeau pour un fan de foot sur PS5, moins de 50 000 FCFA" aria-label="Décris ce que tu cherches" />
+          <button class="btn btn-primary" type="submit">Me conseiller</button>
+        </form>
+        <p id="conseiller-message" class="conseiller-message" aria-live="polite"></p>
+        <div class="products-grid" id="conseiller-resultats"></div>
+      </section>
+
       <section class="section container" style="padding-top: 28px">
         <!-- Puces de filtre générées en JavaScript -->
         <div class="filters" id="filtres"></div>
@@ -63,5 +75,6 @@
 
     <script src="../js/config.js"></script>
     <script src="../js/script.js"></script>
+    <script src="../js/conseiller.js"></script>
   </body>
 </html>

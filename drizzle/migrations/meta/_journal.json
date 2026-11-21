@@ -15,6 +15,13 @@
       "when": 1795167460275,
       "tag": "0001_shared_owner_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795259712703,
+      "tag": "0002_restrict_site_settings_read",
+      "breakpoints": true
     }
   ]
 }

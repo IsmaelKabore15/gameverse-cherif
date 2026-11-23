@@ -39,7 +39,7 @@ $("#form-connexion").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("#msg-auth").textContent = "Connexion...";
   const { error } = await sb.auth.signInWithPassword({ email: $("#a-email").value.trim(), password: $("#a-mdp").value });
-  $("#msg-auth").textContent = error ? "Identifiants incorrects ou e-mail non confirmé." : "";
+  $("#msg-auth").textContent = error ? "Identifiants incorrects, e-mail non confirmé, ou compte pas encore créé : utilise « Créer mon compte propriétaire »." : "";
   if (!error) verifier();
 });
 

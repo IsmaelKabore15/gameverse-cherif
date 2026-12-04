@@ -22,6 +22,13 @@
       "when": 1795259712703,
       "tag": "0002_restrict_site_settings_read",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796385848305,
+      "tag": "0003_repair_requests",
+      "breakpoints": true
     }
   ]
 }

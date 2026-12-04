@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entretien et réparation de consoles — Univers de Jeux chez Scherif, Adjamé</title>
+    <meta name="description" content="Réparation PS4, PS5, Xbox et Nintendo à Adjamé, Abidjan : diagnostic, nettoyage, réparation de manettes. Tarif communiqué après diagnostic." />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../css/style.css" />
+      <link rel="canonical" href="https://gameverse-cherif.lovable.app/pages/reparation.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Entretien et réparation de consoles — Univers de Jeux chez Scherif" />
+    <meta property="og:description" content="Réparation PS4, PS5, Xbox et Nintendo à Adjamé, Abidjan : diagnostic, nettoyage, réparation de manettes. Tarif communiqué après diagnostic." />
+    <meta property="og:url" content="https://gameverse-cherif.lovable.app/pages/reparation.html" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <!-- ============ EN-TÊTE ============ -->
+    <header class="header">
+      <div class="container nav">
+        <a class="logo" href="../index.html">Univers de Jeux <span>chez Scherif</span></a>
+
+        <form class="search-bar" role="search">
+          <span>🔍</span>
+          <input type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit" />
+        </form>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="produits.html">Produits</a></li>
+          <li><a class="active" href="reparation.html">Entretien et réparation</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <a class="cart-btn" href="panier.html">🛒 Panier <span class="cart-count">0</span></a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="container page-head">
+        <h1>Entretien et réparation</h1>
+        <p>Nos techniciens remettent vos consoles et accessoires en état. Le tarif est communiqué après diagnostic.</p>
+      </section>
+
+      <section class="container">
+        <div class="categories services-grid">
+          <div class="category-card"><span class="icon">🎮</span><strong>Réparation PS4 et PS5</strong><span>Lecteur, ports, surchauffe, alimentation.</span></div>
+          <div class="category-card"><span class="icon">🟩</span><strong>Réparation Xbox et Nintendo</strong><span>Xbox One, Series, Switch et Switch OLED.</span></div>
+          <div class="category-card"><span class="icon">🔍</span><strong>Diagnostic des pannes</strong><span>Recherche précise de l'origine du problème.</span></div>
+          <div class="category-card"><span class="icon">🧹</span><strong>Nettoyage et entretien</strong><span>Dépoussiérage, ventilation, pâte thermique.</span></div>
+          <div class="category-card"><span class="icon">🕹️</span><strong>Réparation des manettes</strong><span>Joysticks, boutons, gâchettes, batterie.</span></div>
+          <div class="category-card"><span class="icon">🛠️</span><strong>Maintenance gaming</strong><span>Casques, accessoires et équipements gaming.</span></div>
+        </div>
+        <p class="muted repair-note">💬 Aucun tarif fixe : le prix vous est communiqué sur WhatsApp après diagnostic.</p>
+        <p><button class="btn btn-primary" type="button" id="ouvrir-demande">Demander une réparation</button></p>
+      </section>
+
+      <section class="section container" id="demande" hidden>
+        <form class="form repair-form" id="form-reparation" novalidate>
+          <h2>Demande de réparation</h2>
+          <div class="field"><label for="r-nom">Nom et prénom</label><input id="r-nom" name="full_name" required maxlength="120" autocomplete="name" /></div>
+          <div class="field"><label for="r-wa">Numéro WhatsApp</label><input id="r-wa" name="whatsapp" type="tel" required maxlength="25" placeholder="05 00 00 00 00" autocomplete="tel" /></div>
+          <div class="field"><label for="r-console">Type de console</label>
+            <select id="r-console" name="console_type" required>
+              <option value="">Choisir…</option><option>PS5</option><option>PS4</option><option>PS3</option><option>PS2</option><option>Xbox Series</option><option>Xbox One</option><option>Nintendo Switch</option><option>Manette</option><option>Autre équipement</option>
+            </select></div>
+          <div class="field"><label for="r-service">Type de service</label>
+            <select id="r-service" name="service_type" required>
+              <option value="">Choisir…</option><option>Entretien</option><option>Réparation</option><option>Diagnostic</option>
+            </select></div>
+          <div class="field"><label for="r-desc">Description de la panne</label><textarea id="r-desc" name="description" required maxlength="2000"></textarea></div>
+          <div class="field"><label for="r-photo">Photo (facultatif, 5 Mo max)</label><input id="r-photo" name="photo" type="file" accept="image/*" /></div>
+          <p class="form-msg" id="msg-reparation" role="status"></p>
+          <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">© 2026 Univers de Jeux chez Scherif — Tous droits réservés. · Adjamé Bracodi, Hôtel Patient · 05 94 72 70 75 · <a href="admin.html" class="footer-admin">Espace propriétaire</a></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/reparation.js"></script>
+  </body>
+</html>

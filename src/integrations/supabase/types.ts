@@ -110,6 +110,46 @@ export type Database = {
         }
         Relationships: []
       }
+      repair_requests: {
+        Row: {
+          console_type: string
+          created_at: string
+          description: string
+          full_name: string
+          id: string
+          photo_path: string | null
+          service_type: string
+          status: string
+          updated_at: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          console_type: string
+          created_at?: string
+          description: string
+          full_name: string
+          id?: string
+          photo_path?: string | null
+          service_type: string
+          status?: string
+          updated_at?: string
+          whatsapp: string
+        }
+        Update: {
+          console_type?: string
+          created_at?: string
+          description?: string
+          full_name?: string
+          id?: string
+          photo_path?: string | null
+          service_type?: string
+          status?: string
+          updated_at?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           delivery_fee: number

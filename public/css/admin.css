@@ -41,3 +41,7 @@
   .order-row { grid-template-columns: minmax(0,1fr) auto; }
   .order-row > div { grid-column: 1 / -1; }
 }
+
+.repair-row { grid-template-columns: 1fr auto; }
+.repair-row .repair-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.repair-photo { max-width: 160px; border-radius: 8px; margin-top: 8px; display: block; }

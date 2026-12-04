@@ -48,6 +48,7 @@
           <button class="btn btn-ghost" role="tab" aria-selected="true" data-tab="produits">Produits</button>
           <button class="btn btn-ghost" role="tab" aria-selected="false" data-tab="commandes">Commandes</button>
           <button class="btn btn-ghost" role="tab" aria-selected="false" data-tab="parametres">Paramètres</button>
+          <button class="btn btn-ghost" role="tab" aria-selected="false" data-tab="reparations">Réparations</button>
           <button class="btn btn-ghost" id="actualiser" aria-label="Actualiser" title="Actualiser">↻</button>
         </div>
         <div data-panel="produits" role="tabpanel">
@@ -74,6 +75,11 @@
             <button class="btn btn-primary" type="submit">Enregistrer la commande</button>
           </form>
           <div id="liste-commandes" class="admin-list"></div>
+        </div>
+        <div data-panel="reparations" role="tabpanel" hidden>
+          <h1>Demandes de réparation</h1>
+          <select class="admin-search" id="r-filtre" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option>Nouvelle demande</option><option>En cours</option><option>Terminée</option><option>Refusée</option></select>
+          <div id="liste-reparations" class="admin-list"></div>
         </div>
         <div data-panel="parametres" role="tabpanel" hidden>
           <h1>Paramètres de livraison</h1>
@@ -121,6 +127,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/config.js"></script>
     <script src="../js/admin-shared.js"></script>
+    <script src="../js/admin-repairs.js"></script>
     <script src="../js/admin.js"></script>
   </body>
 </html>

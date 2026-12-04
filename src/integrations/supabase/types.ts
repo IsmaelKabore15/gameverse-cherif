@@ -25,6 +25,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           articles: string
           created_at?: string
@@ -53,6 +54,7 @@ export type Database = {
           slot: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           email: string
           slot: number
@@ -79,6 +81,7 @@ export type Database = {
           tag: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categorie?: string
           created_at?: string
@@ -114,6 +117,7 @@ export type Database = {
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           delivery_fee?: number
           free_delivery_threshold?: number
@@ -134,6 +138,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

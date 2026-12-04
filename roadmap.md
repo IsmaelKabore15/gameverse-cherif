@@ -1,5 +1,11 @@
+# Correctifs Vercel et espace propriétaire
+- [x] Restaurer le logo original et le visuel Hero avec des fichiers locaux compatibles Vercel.
+- [x] Vérifier les chemins, extensions et majuscules/minuscules de toutes les images locales.
+- [x] Autoriser universdejeuxchezscherif@gmail.com comme deuxième propriétaire, sans toucher au premier compte.
+- [x] Vérifier l’affichage sur ordinateur et téléphone, puis conserver le design et les animations existants.
+- [ ] Le deuxième propriétaire doit créer son compte avec universdejeuxchezscherif@gmail.com, choisir son mot de passe et confirmer son e-mail.
+
 # Espace propriétaire partagé
-- [ ] Restreindre les droits propriétaires à deux adresses approuvées et empêcher toute attribution automatique à un visiteur.
-- [ ] Conserver les produits et ajouter des commandes et réglages communs aux deux propriétaires.
-- [ ] Vérifier les accès autorisés et refusés, ainsi que le partage des modifications.
-- [ ] Configurer les deux comptes réels après réception des deux adresses e-mail (sans demander leurs mots de passe).
+- [x] Restreindre les droits propriétaires à deux adresses approuvées et empêcher toute attribution automatique à un visiteur.
+- [x] Conserver les produits et ajouter des commandes et réglages communs aux deux propriétaires.
+- [x] Vérifier les accès autorisés et refusés, ainsi que le partage des modifications.

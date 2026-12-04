@@ -1,3 +1,7 @@
+# Localisation GPS
+- [x] Centrer la carte existante sur les coordonnées 5.35969, -4.02666 et ajouter le lien Google Maps correspondant.
+- [ ] Valider la carte Google Maps sur le site déployé ; les appels Google Maps ne peuvent pas être testés ici.
+
 # Correctifs Vercel et espace propriétaire
 - [x] Restaurer le logo original et le visuel Hero avec des fichiers locaux compatibles Vercel.
 - [x] Vérifier les chemins, extensions et majuscules/minuscules de toutes les images locales.

@@ -28,11 +28,19 @@
     btn.disabled = true; msg.textContent = "Envoi en cours…";
     try {
       if (photo) {
-        const ext = (photo.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-        const chemin = `demandes/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
-        const up = await sb.storage.from("repair-photos").upload(chemin, photo, { contentType: photo.type });
-        if (up.error) throw up.error;
-        d.photo_path = chemin;
+        // Une autorisation individuelle limite l'envoi à une seule photo,
+        // dans un chemin choisi par le serveur, sans créer de compte client.
+        const autorisation = await fetch("/api/public/repair-photo", { credentials: "same-origin", cache: "no-store" });
+        if (!autorisation.ok) throw new Error("Autorisation impossible");
+        const { id } = await autorisation.json();
+        const fichier = new FormData();
+        fichier.append("photo", photo);
+        const envoi = await fetch("/api/public/repair-photo", {
+          method: "POST", credentials: "same-origin",
+          headers: { "X-Repair-Upload": id }, body: fichier,
+        });
+        if (!envoi.ok) throw new Error("Envoi impossible");
+        d.photo_path = (await envoi.json()).path;
       }
       const { error } = await sb.from("repair_requests").insert(d);
       if (error) throw error;

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicRecommendRouteImport } from './routes/api/public/recommend'
+import { Route as ApiPublicRepairPhotoRouteImport } from './routes/api/public/repair-photo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const ApiPublicRecommendRoute = ApiPublicRecommendRouteImport.update({
   path: '/api/public/recommend',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRepairPhotoRoute = ApiPublicRepairPhotoRouteImport.update({
+  id: '/api/public/repair-photo',
+  path: '/api/public/repair-photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/public/recommend': typeof ApiPublicRecommendRoute
+  '/api/public/repair-photo': typeof ApiPublicRepairPhotoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/public/recommend': typeof ApiPublicRecommendRoute
+  '/api/public/repair-photo': typeof ApiPublicRepairPhotoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/public/recommend': typeof ApiPublicRecommendRoute
+  '/api/public/repair-photo': typeof ApiPublicRepairPhotoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/recommend'
+  fullPaths: '/' | '/api/public/recommend' | '/api/public/repair-photo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/recommend'
-  id: '__root__' | '/' | '/api/public/recommend'
+  to: '/' | '/api/public/recommend' | '/api/public/repair-photo'
+  id: '__root__' | '/' | '/api/public/recommend' | '/api/public/repair-photo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiPublicRecommendRoute: typeof ApiPublicRecommendRoute
+  ApiPublicRepairPhotoRoute: typeof ApiPublicRepairPhotoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicRecommendRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/repair-photo': {
+      id: '/api/public/repair-photo'
+      path: '/api/public/repair-photo'
+      fullPath: '/api/public/repair-photo'
+      preLoaderRoute: typeof ApiPublicRepairPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiPublicRecommendRoute: ApiPublicRecommendRoute,
+  ApiPublicRepairPhotoRoute: ApiPublicRepairPhotoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

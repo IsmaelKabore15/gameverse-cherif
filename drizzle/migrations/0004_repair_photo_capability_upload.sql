@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Visitors upload repair photos" ON storage.objects;

@@ -15,3 +15,4 @@
 - Product images use the private `product-images` bucket with 10-year signed URLs because workspace policy blocks public buckets.
 - The AI product advisor runs in src/routes/api/public/recommend.ts and reads the catalogue server-side, returning only valid product IDs. Why: the static storefront can't call the AI Gateway directly and must not trust client-sent catalogues.
 - Repair requests are submitted separately through insert-only public access; owner-only RLS protects dossiers and private repair photos, viewed with short-lived signed URLs. Why: service requests must not expose customer details or interfere with orders.
+- Repair photos use a same-origin server upload with a signed, short-lived visitor cookie and matching capability header; paths are server-generated and never overwritten, and direct visitor storage inserts are denied. Why: visitors must not write into another visitor's file namespace or need an auth account.

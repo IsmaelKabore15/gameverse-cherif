@@ -29,6 +29,13 @@
       "when": 1796385848305,
       "tag": "0003_repair_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796560822192,
+      "tag": "0004_repair_photo_capability_upload",
+      "breakpoints": true
     }
   ]
 }

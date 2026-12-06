@@ -1,4 +1,5 @@
 # Entretien et réparation
+- [x] Sécuriser uniquement l’envoi des photos avec une autorisation temporaire individuelle ; envoi réel réussi, accès sans autorisation refusé et 24 tests réussis.
 - [x] Ajouter la rubrique dans l’accueil et les menus, avec un formulaire distinct et photo facultative.
 - [x] Enregistrer les dossiers privés et permettre aux propriétaires de les consulter et changer leur statut.
 - [x] Vérifier un envoi réel avec photo, la confidentialité, le suivi propriétaire et l’affichage ordinateur/téléphone (17 tests réussis ; dossier test supprimé).

@@ -15,8 +15,12 @@ beforeAll(async () => {
     CREATE FUNCTION public.has_role(u uuid,r public.app_role) RETURNS boolean LANGUAGE sql AS $$ SELECT r='admin' AND u IN ('${first}'::uuid,'${second}'::uuid) $$;
     CREATE FUNCTION public.touch_updated_at() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.updated_at=now(); RETURN NEW; END $$;
     CREATE TABLE storage.objects(bucket_id text,name text);
+    GRANT USAGE ON SCHEMA storage TO anon,authenticated;
+    GRANT SELECT,INSERT,UPDATE,DELETE ON storage.objects TO anon,authenticated;
+    ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
   `);
   await db.exec(readFileSync('drizzle/migrations/0003_repair_requests.sql', 'utf8'));
+  await db.exec(readFileSync('drizzle/migrations/0004_repair_photo_capability_upload.sql', 'utf8'));
 }, 30000);
 afterAll(() => db.close());
 async function asUser(user: string, sql: string) {
@@ -49,4 +53,20 @@ test('a visitor cannot submit an already completed repair', async () => {
 test('only entretien, réparation or diagnostic are accepted as service types', async () => {
   for (const type of ['Entretien', 'Réparation', 'Diagnostic']) await asUser(visitor, insert.replace("'Diagnostic'", `'${type}'`));
   await expect(asUser(visitor, insert.replace("'Diagnostic'", "'Commande'"))).rejects.toThrow();
+});
+test('anonymous visitors cannot write directly to private repair photo storage', async () => {
+  await db.exec('SET ROLE anon');
+  try {
+    await expect(db.exec("INSERT INTO storage.objects VALUES ('repair-photos','demandes/visitor.jpg')")).rejects.toThrow();
+  } finally { await db.exec('RESET ROLE'); }
+});
+test('signed-in non-owners cannot write to another repair photo namespace', async () => {
+  await expect(asUser(visitor, "INSERT INTO storage.objects VALUES ('repair-photos','demandes/another-visitor.jpg')")).rejects.toThrow();
+});
+test('repair photos remain visible to both owners but not to visitors', async () => {
+  await db.exec("INSERT INTO storage.objects VALUES ('repair-photos','demandes/private-photo.jpg')");
+  expect((await asUser(visitor, 'SELECT name FROM storage.objects')).rows).toEqual([]);
+  for (const owner of [first, second]) {
+    expect((await asUser(owner, 'SELECT name FROM storage.objects')).rows).toEqual([{ name: 'demandes/private-photo.jpg' }]);
+  }
 });

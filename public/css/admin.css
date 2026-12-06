@@ -42,6 +42,10 @@
   .order-row > div { grid-column: 1 / -1; }
 }
 
-.repair-row { grid-template-columns: 1fr auto; }
+.repair-row { grid-template-columns: minmax(0, 1fr); }
 .repair-row .repair-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .repair-photo { max-width: 160px; border-radius: 8px; margin-top: 8px; display: block; }
+.repair-row details { margin-top: 10px; }
+.repair-row summary { cursor: pointer; color: var(--bleu-clair); }
+.repair-row p { overflow-wrap: anywhere; }
+.repair-row .admin-search { max-width: 100%; }

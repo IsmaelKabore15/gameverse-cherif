@@ -18,10 +18,10 @@
       service_type: form.service_type.value,
       description: form.description.value.trim(),
     };
-    if (d.full_name.length < 2) return (msg.textContent = "Indique ton nom et prénom.");
+    if (d.full_name.length < 2 || d.full_name.length > 120) return (msg.textContent = "Indique ton nom et prénom (120 caractères maximum).");
     if (!/^[0-9 +().-]{8,25}$/.test(d.whatsapp)) return (msg.textContent = "Numéro WhatsApp invalide.");
-    if (!d.console_type || !d.service_type) return (msg.textContent = "Choisis la console et le type de service.");
-    if (d.description.length < 5) return (msg.textContent = "Décris la panne en quelques mots.");
+    if (!d.console_type || d.console_type.length > 60 || !['Entretien','Réparation','Diagnostic'].includes(d.service_type)) return (msg.textContent = "Choisis la console et le type de service.");
+    if (d.description.length < 5 || d.description.length > 2000) return (msg.textContent = "Décris la panne en 5 à 2 000 caractères.");
     const photo = form.photo.files[0];
     if (photo && (photo.size > 5 * 1024 * 1024 || !photo.type.startsWith("image/"))) return (msg.textContent = "Photo invalide (image de 5 Mo max).");
     const btn = form.querySelector("[type=submit]");

@@ -962,7 +962,15 @@ a.logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
 .conseiller-message { margin: 14px 0; min-height: 1.2em; }
 
 /* ===== Entretien et réparation ===== */
-.services-grid .category-card span:last-child { color: var(--argent, #b8bcc6); font-size: .95rem; }
+.services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+.services-grid .category-card { cursor: default; border-radius: 8px; }
+.services-grid .category-card strong { display: block; margin-bottom: 8px; }
+.services-grid .category-card span:last-child { color: var(--argent); font-size: .95rem; }
 .repair-note { margin: 18px 0; }
 .repair-form { max-width: 640px; }
-.field select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.15); font: inherit; }
+.repair-form .field select { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--bordure); font: inherit; }
+.repair-form .btn { white-space: normal; }
+#demande { scroll-margin-top: 170px; }
+@media (min-width: 761px) { .nav .search-bar { min-width: 120px; } .nav-links { gap: 14px; } .nav-links a { display: block; } }
+@media (max-width: 760px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .services-grid { grid-template-columns: minmax(0, 1fr); } .repair-form { padding: 20px; } }

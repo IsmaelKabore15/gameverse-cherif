@@ -4,6 +4,7 @@ let chargementCommun = false;
 let timerCommun;
 
 async function chargerCommun() {
+  await chargerReparations();
   const [orders, settings] = await Promise.all([
     sb.from('orders').select('*').order('created_at', { ascending: false }),
     sb.from('site_settings').select('*').eq('id', 1).maybeSingle(),

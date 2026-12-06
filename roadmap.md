@@ -1,3 +1,8 @@
+# Entretien et réparation
+- [x] Ajouter la rubrique dans l’accueil et les menus, avec un formulaire distinct et photo facultative.
+- [x] Enregistrer les dossiers privés et permettre aux propriétaires de les consulter et changer leur statut.
+- [x] Vérifier un envoi réel avec photo, la confidentialité, le suivi propriétaire et l’affichage ordinateur/téléphone (17 tests réussis ; dossier test supprimé).
+
 # Localisation GPS
 - [x] Centrer la carte existante sur les coordonnées 5.35969, -4.02666 et ajouter le lien Google Maps correspondant.
 - [ ] Valider la carte Google Maps sur le site déployé ; les appels Google Maps ne peuvent pas être testés ici.

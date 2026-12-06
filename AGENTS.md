@@ -14,3 +14,4 @@
 - Both owners use the same static admin page and shared Cloud products, orders and delivery settings, with periodic refresh that does not interrupt editing; WhatsApp orders are entered manually because WhatsApp does not expose sent messages to this site.
 - Product images use the private `product-images` bucket with 10-year signed URLs because workspace policy blocks public buckets.
 - The AI product advisor runs in src/routes/api/public/recommend.ts and reads the catalogue server-side, returning only valid product IDs. Why: the static storefront can't call the AI Gateway directly and must not trust client-sent catalogues.
+- Repair requests are submitted separately through insert-only public access; owner-only RLS protects dossiers and private repair photos, viewed with short-lived signed URLs. Why: service requests must not expose customer details or interfere with orders.

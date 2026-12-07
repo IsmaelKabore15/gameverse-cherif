@@ -1,3 +1,9 @@
+# GAMEVERSE AI PHOTO STUDIO
+- [ ] Intégrer un détourage réel local, gratuit, avec licences commerciales vérifiées.
+- [ ] Ajouter le studio propriétaire et le relier au formulaire produit sans remplacer les fonctions existantes.
+- [ ] Conserver l’original et le résultat dans le stockage existant, avec retour à l’original après enregistrement.
+- [ ] Tester détourage, téléchargement, publication/restauration et ordinateur/téléphone sur des photos réelles.
+
 # Apparence noir ou blanc
 - [x] Ajouter le choix sur toutes les pages ; préférence conservée après navigation et rechargement, affichage vérifié sur ordinateur/téléphone sans erreur.
 

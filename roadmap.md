@@ -1,3 +1,6 @@
+# Apparence noir ou blanc
+- [x] Ajouter le choix sur toutes les pages ; préférence conservée après navigation et rechargement, affichage vérifié sur ordinateur/téléphone sans erreur.
+
 # Entretien et réparation
 - [x] Sécuriser uniquement l’envoi des photos avec une autorisation temporaire individuelle ; envoi réel réussi, accès sans autorisation refusé et 24 tests réussis.
 - [x] Ajouter la rubrique dans l’accueil et les menus, avec un formulaire distinct et photo facultative.

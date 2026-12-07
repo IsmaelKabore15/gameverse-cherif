@@ -22,6 +22,28 @@
   --bordure: rgba(245, 179, 1, 0.16);
   --ombre: 0 18px 44px -18px rgba(245, 179, 1, 0.45);
   --radius: 16px;
+  --header-background: rgba(7, 7, 10, 0.85);
+  --category-text: #7aa2ff;
+  --out-background: #3a3a44;
+  --hero-blend: lighten;
+  color-scheme: dark;
+}
+
+/* Les accents or et PlayStation restent identiques dans les deux apparences. */
+:root[data-theme="light"] {
+  --noir: #ffffff;
+  --noir-2: #f6f7fa;
+  --noir-3: #eef0f4;
+  --blanc: #17171e;
+  --argent: #424650;
+  --gris: #626978;
+  --bleu-clair: #8a6000;
+  --bordure: rgba(138, 96, 0, 0.24);
+  --header-background: rgba(255, 255, 255, 0.94);
+  --category-text: #2454c7;
+  --out-background: #e0e3e9;
+  --hero-blend: normal;
+  color-scheme: light;
 }
 
 /* ---------- 2. Réinitialisation ---------- */
@@ -63,7 +85,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 7, 10, 0.85);
+  background: var(--header-background);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bordure);
 }
@@ -908,7 +930,7 @@ a.logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
   animation: halo 4s ease-in-out infinite;
 }
 .hero-logo {
-  position: relative; width: min(440px, 90%); mix-blend-mode: lighten;
+  position: relative; width: min(440px, 90%); mix-blend-mode: var(--hero-blend);
   animation: flotte 6s ease-in-out infinite;
   -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 72%);
           mask-image: radial-gradient(circle, #000 62%, transparent 72%);
@@ -929,11 +951,11 @@ a.logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
   -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .25s ease;
 }
 .product-card:hover::before { opacity: 1; }
-.product-cat { color: #7aa2ff; }
+.product-cat { color: var(--category-text); }
 .product-price { color: var(--bleu-clair); }
 .add-btn { background: rgba(245,179,1,.12); border-color: rgba(245,179,1,.45); color: var(--bleu-clair); }
 .add-btn:disabled { opacity: .5; cursor: not-allowed; background: transparent; color: var(--gris); border-color: var(--bordure); }
-.product-tag.out { background: #3a3a44; color: var(--blanc); }
+.product-tag.out { background: var(--out-background); color: var(--blanc); }
 .product-card.is-out .product-thumb img { filter: grayscale(.8); opacity: .6; }
 .field input, .field textarea, .field select { background: var(--noir-3); color: var(--blanc); }
 .cart-count { background: rgba(0,0,0,.25); }
@@ -974,3 +996,10 @@ a.logo img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
 @media (min-width: 761px) { .nav .search-bar { min-width: 120px; } .nav-links { gap: 14px; } .nav-links a { display: block; } }
 @media (max-width: 760px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .services-grid { grid-template-columns: minmax(0, 1fr); } .repair-form { padding: 20px; } }
+
+/* Deux commandes compactes, accessibles au clavier, dans le menu principal. */
+.theme-switch { display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 3px; border: 1px solid var(--bordure); border-radius: 8px; background: var(--noir-2); }
+.theme-choice.btn { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; font-family: inherit; font-size: 1.25rem; line-height: 1; border: none; border-radius: 4px; }
+.theme-choice[aria-pressed="true"] { background: var(--bleu); color: var(--sur-or); }
+.theme-choice:focus-visible { outline: 2px solid var(--bleu-clair); outline-offset: 3px; }
+@media (max-width: 760px) { .theme-switch { order: 2; } }

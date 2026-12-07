@@ -36,6 +36,13 @@
       "when": 1796560822192,
       "tag": "0004_repair_photo_capability_upload",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796667346450,
+      "tag": "0005_product_photo_versions",
+      "breakpoints": true
     }
   ]
 }

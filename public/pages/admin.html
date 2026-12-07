@@ -50,6 +50,7 @@
           <button class="btn btn-ghost" role="tab" aria-selected="false" data-tab="parametres">Paramètres</button>
           <button class="btn btn-ghost" role="tab" aria-selected="false" data-tab="reparations">Réparations</button>
           <button class="btn btn-ghost" id="actualiser" aria-label="Actualiser" title="Actualiser">↻</button>
+          <button class="btn btn-ghost" id="btn-studio">✦ Studio photo</button>
         </div>
         <div data-panel="produits" role="tabpanel">
         <div class="section-head">
@@ -110,8 +111,9 @@
           <div class="img-row">
             <img id="apercu" alt="Aperçu" />
             <div style="flex:1">
-              <input name="fichier" type="file" accept="image/*" />
+              <input name="fichier" type="file" accept="image/jpeg,image/png,image/webp" />
               <input name="image" placeholder="ou lien d'une image (https://...)" style="margin-top:8px" />
+              <button class="btn btn-ghost" type="button" id="photo-studio-open">✦ Ouvrir le studio photo</button>
             </div>
           </div>
         </div>
@@ -124,10 +126,28 @@
       </form>
     </dialog>
 
+    <dialog id="studio-dialog" class="editor studio-dialog">
+      <section class="form studio-content">
+        <div class="studio-heading"><div><span class="studio-eyebrow">GAMEVERSE</span><h2>AI PHOTO STUDIO</h2></div><button class="btn btn-ghost" id="studio-close" type="button" aria-label="Fermer le studio" title="Fermer">×</button></div>
+        <p class="muted">Transformez vos photos en visuels professionnels en quelques secondes.</p>
+        <div id="studio-drop" class="studio-drop">
+          <span class="studio-upload-icon" aria-hidden="true">↥</span>
+          <button class="btn btn-ghost" type="button" id="studio-import">Importer une photo</button>
+          <input id="studio-file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          <p class="muted">JPG, PNG, WEBP · 5 Mo maximum</p><p id="studio-filename"></p>
+        </div>
+        <div class="studio-controls"><label><input id="studio-shadow" type="checkbox" /> Ombre douce</label><button class="btn btn-primary" id="studio-process" type="button" disabled>✨ NETTOYER AVEC L’IA</button><button class="btn btn-ghost" id="studio-cancel" type="button" hidden>Annuler le traitement</button></div>
+        <progress id="studio-progress" max="1" value="0" aria-label="Progression du traitement"></progress>
+        <p id="studio-message" role="status" aria-live="polite"></p>
+        <div class="studio-comparison"><figure><figcaption>PHOTO ORIGINALE</figcaption><div class="studio-frame"><img id="studio-before" alt="Photo originale du produit" hidden /></div></figure><figure><figcaption>RÉSULTAT PROFESSIONNEL</figcaption><div class="studio-frame"><img id="studio-after" alt="Produit détouré sur fond blanc" hidden /></div></figure></div>
+        <div class="studio-actions"><a id="studio-download" class="btn btn-ghost" download="gameverse-studio.png" hidden>↓ Télécharger l’image</a><button id="studio-original" class="btn btn-ghost" type="button" disabled>Conserver l’originale</button><button id="studio-use" class="btn btn-primary" type="button" disabled>Valider et utiliser cette image</button><button id="studio-add-product" class="btn btn-ghost" type="button">Ajouter un produit avec cette photo</button></div>
+      </section>
+    </dialog>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/config.js"></script>
     <script src="../js/admin-shared.js"></script>
     <script src="../js/admin-repairs.js"></script>
     <script src="../js/admin.js"></script>
+    <script type="module" src="../js/photo-studio.js"></script>
   </body>
 </html>

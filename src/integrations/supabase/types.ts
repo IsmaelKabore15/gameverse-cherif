@@ -76,7 +76,9 @@ export type Database = {
           id: number
           image: string
           nom: string
+          optimized_image: string | null
           ordre: number
+          original_image: string | null
           prix: number
           tag: string
           updated_at: string
@@ -90,7 +92,9 @@ export type Database = {
           id?: number
           image?: string
           nom: string
+          optimized_image?: string | null
           ordre?: number
+          original_image?: string | null
           prix?: number
           tag?: string
           updated_at?: string
@@ -103,7 +107,9 @@ export type Database = {
           id?: number
           image?: string
           nom?: string
+          optimized_image?: string | null
           ordre?: number
+          original_image?: string | null
           prix?: number
           tag?: string
           updated_at?: string

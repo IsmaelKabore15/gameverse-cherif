@@ -22,6 +22,11 @@ function toast(msg) {
 function montrer(vue) {
   ["#vue-connexion", "#vue-refus", "#vue-admin"].forEach((v) => ($(v).hidden = v !== vue));
   $("#deconnexion").hidden = vue === "#vue-connexion";
+  if (vue !== '#vue-admin') {
+    window.PhotoStudio?.cancel();
+    $('#studio-dialog').close();
+    $('#editeur').close();
+  }
 }
 
 /* ---------- Session et rôle ---------- */
@@ -120,7 +125,7 @@ $("#liste-admin").addEventListener("click", async (e) => {
 
 /* ---------- Ajout / modification complète ---------- */
 const form = $("#form-produit");
-function ouvrir(p) {
+function ouvrir(p, keepStudio = false) {
   enEdition = p || null;
   $("#titre-editeur").textContent = p ? "Modifier le produit" : "Nouveau produit";
   form.reset();
@@ -134,14 +139,17 @@ function ouvrir(p) {
   form.image.value = p?.image ?? "";
   $("#apercu").src = urlImg(p?.image);
   $("#msg-produit").textContent = "";
+  if (!keepStudio) window.PhotoStudio?.reset(p);
   $("#editeur").showModal();
 }
 $("#btn-nouveau").addEventListener("click", () => ouvrir(null));
+window.addEventListener('studio-add-product', () => ouvrir(null, true));
 $("#annuler").addEventListener("click", () => $("#editeur").close());
-form.fichier.addEventListener("change", () => {
+form.fichier.addEventListener("change", async () => {
   const f = form.fichier.files[0];
-  if (f) $("#apercu").src = URL.createObjectURL(f);
+  if (f && window.PhotoStudio) { await window.PhotoStudio.importPhoto(f); window.PhotoStudio.open(true); }
 });
+form.image.addEventListener('input', () => { window.PhotoStudio?.reset(null); });
 
 /** Envoie une photo et renvoie un lien durable (10 ans). */
 async function envoyerImage(fichier) {
@@ -164,7 +172,13 @@ form.addEventListener("submit", async (e) => {
   msg.textContent = "Enregistrement...";
   try {
     let image = form.image.value.trim();
-    if (form.fichier.files[0]) image = await envoyerImage(form.fichier.files[0]);
+    const versions = await window.PhotoStudio?.payload(envoyerImage);
+    if (versions) image = versions.image;
+    else if (form.fichier.files[0]) {
+      const file = form.fichier.files[0];
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('Choisissez une photo JPG, PNG ou WEBP.');
+      image = await envoyerImage(file);
+    }
     const ligne = {
       nom: form.nom.value.trim(),
       categorie: form.categorie.value.trim(),
@@ -174,6 +188,7 @@ form.addEventListener("submit", async (e) => {
       disponible: form.disponible.checked,
       description: form.description.value.trim(),
       image,
+      ...(versions || (image !== enEdition?.image ? { original_image: image, optimized_image: null } : {})),
     };
     const req = enEdition ? sb.from("products").update(ligne).eq("id", enEdition.id) : sb.from("products").insert(ligne);
     const { error } = await req;

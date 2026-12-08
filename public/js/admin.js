@@ -149,7 +149,7 @@ form.fichier.addEventListener("change", async () => {
   const f = form.fichier.files[0];
   if (f && window.PhotoStudio) { await window.PhotoStudio.importPhoto(f); window.PhotoStudio.open(true); }
 });
-form.image.addEventListener('input', () => { window.PhotoStudio?.reset(null); });
+form.image.addEventListener('input', () => { form.fichier.value = ''; window.PhotoStudio?.reset(null); });
 
 /** Envoie une photo et renvoie un lien durable (10 ans). */
 async function envoyerImage(fichier) {

@@ -53,6 +53,7 @@
 /* Studio propriétaire : surfaces et accents héritent du thème de la boutique. */
 :root { --studio-white: #ffffff; --studio-ink: #17171e; }
 .studio-dialog { width: min(1020px, 96vw); max-height: 92dvh; overflow-y: auto; }
+.studio-dialog [hidden] { display: none !important; }
 .studio-content { padding: 28px; border-radius: 8px; }
 .studio-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .studio-heading h2 { font-size: 1.4rem; margin: 0; }
@@ -69,7 +70,8 @@
 .studio-comparison { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
 .studio-comparison figcaption { color: var(--gris); font-size: .8rem; margin-bottom: 8px; }
 .studio-frame { aspect-ratio: 4 / 3; background: var(--studio-white); border: 1px solid var(--bordure); border-radius: 8px; display: grid; place-items: center; overflow: hidden; }
-.studio-frame img { width: 100%; height: 100%; object-fit: contain; }
+.studio-frame { position: relative; }
+.studio-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .studio-actions { margin-top: 22px; }
 .studio-actions .btn, .studio-controls .btn { white-space: normal; font-size: .8rem; }
 #photo-studio-open { margin-top: 10px; font-size: .75rem; }

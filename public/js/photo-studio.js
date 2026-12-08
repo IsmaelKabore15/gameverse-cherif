@@ -7,7 +7,7 @@ const urls = new Set();
 function blobUrl(file) { const url = URL.createObjectURL(file); urls.add(url); return url; }
 function status(message) { el('studio-message').textContent = message; }
 function busy(value) {
-  el('studio-process').disabled = value || !originalFile || importing;
+  el('studio-process').disabled = value || !originalUrl || importing;
   el('studio-file').disabled = value;
   el('studio-import').disabled = value;
   el('studio-shadow').disabled = value;
@@ -16,6 +16,7 @@ function busy(value) {
   el('studio-cancel').hidden = !value;
   el('studio-download').hidden = value || !resultUrl;
   el('enregistrer').disabled = value || importing;
+  el('studio-add-product').disabled = value || importing || !originalUrl;
 }
 function preview() {
   el('studio-before').src = originalUrl;
@@ -73,8 +74,22 @@ async function payload(upload) {
   const optimized = resultFile ? await upload(resultFile) : resultUrl || null;
   return photoVersions(existing, original, optimized, chosen === 'optimized');
 }
-el('studio-process').addEventListener('click', () => {
-  if (worker || !originalFile) return;
+el('studio-process').addEventListener('click', async () => {
+  if (worker || importing || !originalUrl) return;
+  if (!originalFile) {
+    importing = true; busy(true);
+    try {
+      const response = await fetch(originalUrl);
+      if (!response.ok) throw new Error('Photo originale inaccessible. Importez-la à nouveau.');
+      const blob = await response.blob();
+      const file = new File([blob], 'originale', {type:blob.type});
+      validatePhoto(file);
+      const image = await createImageBitmap(file);
+      try { validateDimensions(image.width,image.height); } finally { image.close(); }
+      originalFile = file;
+    } catch(error) { status(error.message); importing = false; busy(false); return; }
+    importing = false;
+  }
   resultFile = null; resultUrl = ''; el('studio-after').hidden = true;
   chosen = 'original'; busy(true); status('Chargement du modèle local… le premier téléchargement peut être long.');
   el('studio-progress').value = 0;
@@ -99,6 +114,8 @@ el('studio-file').addEventListener('change', (event) => importPhoto(event.target
 el('studio-drop').addEventListener('dragover', (event) => { event.preventDefault(); });
 el('studio-drop').addEventListener('drop', (event) => { event.preventDefault(); importPhoto(event.dataTransfer.files[0]); });
 el('studio-use').addEventListener('click', () => {
+  if (!resultUrl) return;
+  if (!confirm('Avez-vous vérifié que les contours, câbles, boutons et inscriptions sont intacts ? En cas de doute, conservez l’originale.')) return;
   chosen = 'optimized'; el('apercu').src = resultUrl;
   status('Résultat sélectionné. Enregistrez le produit pour publier cette photo.');
   if (openedFromEditor) close();
@@ -117,4 +134,14 @@ el('studio-add-product').addEventListener('click', () => {
   window.dispatchEvent(new CustomEvent('studio-add-product'));
 });
 window.PhotoStudio = { reset, importPhoto, payload, open, cancel };
+el('studio-download').addEventListener('click', async (event) => {
+  if (!resultUrl || resultUrl.startsWith('blob:')) return;
+  event.preventDefault();
+  try {
+    const response = await fetch(resultUrl);
+    if (!response.ok) throw new Error('Photo inaccessible.');
+    const link = document.createElement('a');
+    link.href = blobUrl(await response.blob()); link.download = 'gameverse-studio.png'; link.click();
+  } catch { status('Téléchargement impossible. Réessayez avec une connexion stable.'); }
+});
 reset(null);

@@ -1,8 +1,12 @@
 # GAMEVERSE AI PHOTO STUDIO
-- [ ] Intégrer un détourage réel local, gratuit, avec licences commerciales vérifiées.
-- [ ] Ajouter le studio propriétaire et le relier au formulaire produit sans remplacer les fonctions existantes.
-- [ ] Conserver l’original et le résultat dans le stockage existant, avec retour à l’original après enregistrement.
-- [ ] Tester détourage, téléchargement, publication/restauration et ordinateur/téléphone sur des photos réelles.
+- [x] Vérifier les photos reçues IMG_6153.JPG et IMG_6148.JPG : détourage réel et téléchargement réussis ; prudence sur emballages transparents.
+- [x] Intégrer un détourage réel local, gratuit, avec licences commerciales vérifiées.
+- [x] Ajouter le studio propriétaire et le relier au formulaire produit sans remplacer les fonctions existantes.
+- [x] Vérifier ordinateur/téléphone : import, traitement réel, comparaison, téléchargement, retour au formulaire, préférence originale et absence d’erreurs ; 28 tests réussis.
+- [x] Conserver les références original/résultat dans le stockage existant et proposer le retour à l’original ; règles testées.
+- [ ] Vérifier publication et restauration d’un produit via un compte de test : création de session test refusée par la plateforme ; aucune modification des vrais produits.
+- [ ] Vérifier les cas PS5, manette PS5 et casque avec câble : les photos reçues représentent PS3 et PS Vita, pas ces trois cas.
+- [ ] Vérifier le site Vercel déployé : adresse Vercel non fournie.
 
 # Apparence noir ou blanc
 - [x] Ajouter le choix sur toutes les pages ; préférence conservée après navigation et rechargement, affichage vérifié sur ordinateur/téléphone sans erreur.

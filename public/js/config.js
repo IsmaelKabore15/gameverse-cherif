@@ -52,3 +52,38 @@ window.UDJ_CONFIG = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
 })();
+
+/* Mode maintenance : interrupteur lu dans les paramètres boutique, modifiable par les propriétaires
+   sans reconstruire le site. L'espace propriétaire n'est jamais bloqué. Les données restent intactes. */
+(() => {
+  if (/\/pages\/admin\.html$/.test(location.pathname)) return;
+  const root = document.documentElement;
+  root.classList.add("udj-checking");
+  const cfg = window.UDJ_CONFIG;
+  const show = () => {
+    const logo = cfg.logo;
+    document.title = "Maintenance — GameVerse Cherif";
+    document.body.innerHTML = `
+      <main class="maintenance" role="main">
+        <div class="maintenance-card">
+          <img class="maintenance-logo" src="${logo}" alt="Logo Univers de Jeux chez Scherif" width="1254" height="1254" />
+          <span class="maintenance-icon" aria-hidden="true">🎮</span>
+          <h1>GAMEVERSE CHERIF</h1>
+          <h2>BOUTIQUE TEMPORAIREMENT INDISPONIBLE</h2>
+          <p>Notre plateforme est actuellement indisponible. Nous vous remercions pour votre compréhension. Nous vous retrouverons très bientôt.</p>
+        </div>
+      </main>`;
+  };
+  const done = (on) => {
+    root.classList.remove("udj-checking");
+    if (!on) return;
+    root.classList.add("udj-maintenance");
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, { once: true });
+    else show();
+  };
+  const timer = setTimeout(() => done(false), 4000);
+  fetch(cfg.url + "/rest/v1/site_settings?select=maintenance_mode&id=eq.1", { headers: { apikey: cfg.key }, cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((rows) => { clearTimeout(timer); done(rows?.[0]?.maintenance_mode === true); })
+    .catch(() => { clearTimeout(timer); done(false); });
+})();

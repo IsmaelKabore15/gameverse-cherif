@@ -161,6 +161,7 @@ export type Database = {
           delivery_fee: number
           free_delivery_threshold: number
           id: number
+          maintenance_mode: boolean
           updated_at: string
         }
         ComputedFields: never
@@ -168,12 +169,14 @@ export type Database = {
           delivery_fee?: number
           free_delivery_threshold?: number
           id?: number
+          maintenance_mode?: boolean
           updated_at?: string
         }
         Update: {
           delivery_fee?: number
           free_delivery_threshold?: number
           id?: number
+          maintenance_mode?: boolean
           updated_at?: string
         }
         Relationships: []

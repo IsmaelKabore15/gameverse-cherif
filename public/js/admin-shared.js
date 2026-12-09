@@ -17,6 +17,14 @@ async function chargerCommun() {
     form.delivery_fee.value = settings.data?.delivery_fee ?? 2000;
     form.free_delivery_threshold.value = settings.data?.free_delivery_threshold ?? 50000;
   }
+  rendreMaintenance(settings.data?.maintenance_mode === true);
+}
+
+let maintenanceActive = false;
+function rendreMaintenance(on) {
+  maintenanceActive = on;
+  $('#maintenance-etat').textContent = on ? '🔒 La boutique est en maintenance : les visiteurs voient la page d\'indisponibilité.' : '✅ La boutique est ouverte au public.';
+  $('#btn-maintenance').textContent = on ? 'Réactiver la boutique' : 'Mettre la boutique en maintenance';
 }
 
 function rendreCommandes() {
@@ -68,6 +76,16 @@ async function demarrerCommun() {
       if (![delivery_fee, free_delivery_threshold].every((n) => Number.isSafeInteger(n) && n >= 0)) return toast('Montants invalides.');
       const { error } = await sb.from('site_settings').upsert({ id: 1, delivery_fee, free_delivery_threshold });
       toast(error ? 'Paramètres non enregistrés.' : 'Paramètres enregistrés');
+    });
+    $('#btn-maintenance').addEventListener('click', async (e) => {
+      const next = !maintenanceActive;
+      if (next && !confirm('Mettre la boutique en maintenance ? Les visiteurs ne verront plus les produits.')) return;
+      e.currentTarget.disabled = true;
+      const { error } = await sb.from('site_settings').update({ maintenance_mode: next }).eq('id', 1);
+      e.currentTarget.disabled = false;
+      if (error) return toast('Changement non enregistré.');
+      rendreMaintenance(next);
+      toast(next ? 'Boutique en maintenance' : 'Boutique réactivée');
     });
     document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('[data-panel]').forEach((p) => p.hidden = p.dataset.panel !== b.dataset.tab);
